@@ -1,0 +1,415 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03FBC1FA356BB4C1EE02D874 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02137230EE93683716911299 /* ContentView.swift */; };
+		2AB5C697C159EEBFE247EB1C /* AlarmStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3655CF765A1C705A36139D7D /* AlarmStore.swift */; };
+		2B4002FFC9015D75F4106B72 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2EC2DBB7356D6EA960ED1E94 /* Assets.xcassets */; };
+		3B79D6E96817F5C5E79C40AE /* RingingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02D4A5A8E96B15A098EA17DE /* RingingView.swift */; };
+		726182470E93ED94220093EB /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E9FCAF72168D578FCF1B30 /* Theme.swift */; };
+		752A5C56D3179F3F24124FB0 /* ChenLingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98D17F6E4D32098D3EE2EE1A /* ChenLingApp.swift */; };
+		949897D8F00971875A629226 /* AlarmRinger.swift in Sources */ = {isa = PBXBuildFile; fileRef = A142716401E11B08797C6ED5 /* AlarmRinger.swift */; };
+		9B333FD28868580A761A78A4 /* AlarmScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E23E7DCA98D47F230CAF98 /* AlarmScheduler.swift */; };
+		AC4BF49B6D888020484FBE0B /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0578819AE25E83B553E8EA6 /* Preview Assets.xcassets */; };
+		B6BAAB7130B87399FBBC3928 /* Alarm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78B42D73D42102F2FFAFB2F1 /* Alarm.swift */; };
+		D5639EC5A8EEF6FD92ED5B7F /* AlarmEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F62269CB57C4A3C32DE6E240 /* AlarmEditorView.swift */; };
+		D65B8F873F89BB693DDF2657 /* AlarmRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 643FD09551202550B45147B1 /* AlarmRowView.swift */; };
+		E8B3A50A1D679112A023CE6C /* ClockHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 511945235ABC1D0C2207A678 /* ClockHeaderView.swift */; };
+		F5CE5FBDA07644C83EF2F126 /* alarm.wav in Resources */ = {isa = PBXBuildFile; fileRef = 609DCC612C8C3A47B1ECFDCB /* alarm.wav */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		02137230EE93683716911299 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		02D4A5A8E96B15A098EA17DE /* RingingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingingView.swift; sourceTree = "<group>"; };
+		2EC2DBB7356D6EA960ED1E94 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3655CF765A1C705A36139D7D /* AlarmStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmStore.swift; sourceTree = "<group>"; };
+		511945235ABC1D0C2207A678 /* ClockHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockHeaderView.swift; sourceTree = "<group>"; };
+		609DCC612C8C3A47B1ECFDCB /* alarm.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = alarm.wav; sourceTree = "<group>"; };
+		614862E1F4DA14D494B44015 /* ChenLing.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ChenLing.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		643FD09551202550B45147B1 /* AlarmRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmRowView.swift; sourceTree = "<group>"; };
+		78B42D73D42102F2FFAFB2F1 /* Alarm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Alarm.swift; sourceTree = "<group>"; };
+		98D17F6E4D32098D3EE2EE1A /* ChenLingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChenLingApp.swift; sourceTree = "<group>"; };
+		A142716401E11B08797C6ED5 /* AlarmRinger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmRinger.swift; sourceTree = "<group>"; };
+		C0578819AE25E83B553E8EA6 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		C1E9FCAF72168D578FCF1B30 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		F2E23E7DCA98D47F230CAF98 /* AlarmScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmScheduler.swift; sourceTree = "<group>"; };
+		F62269CB57C4A3C32DE6E240 /* AlarmEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmEditorView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0F804C3B270CE7F8FAE0F19E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F62269CB57C4A3C32DE6E240 /* AlarmEditorView.swift */,
+				643FD09551202550B45147B1 /* AlarmRowView.swift */,
+				511945235ABC1D0C2207A678 /* ClockHeaderView.swift */,
+				02137230EE93683716911299 /* ContentView.swift */,
+				02D4A5A8E96B15A098EA17DE /* RingingView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		1DA78153BB6580A41570B6DB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				609DCC612C8C3A47B1ECFDCB /* alarm.wav */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		323A525CCD2590661E6DAEBF /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				C1E9FCAF72168D578FCF1B30 /* Theme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		65365B2DC52B840B09C2CFE4 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				A142716401E11B08797C6ED5 /* AlarmRinger.swift */,
+				F2E23E7DCA98D47F230CAF98 /* AlarmScheduler.swift */,
+				3655CF765A1C705A36139D7D /* AlarmStore.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		67D4F95136EE9CD7308CE2EC /* ChenLing */ = {
+			isa = PBXGroup;
+			children = (
+				2EC2DBB7356D6EA960ED1E94 /* Assets.xcassets */,
+				98D17F6E4D32098D3EE2EE1A /* ChenLingApp.swift */,
+				6E919615A1D0AC326208A1FE /* Models */,
+				C5000C356D26D60D925F71FC /* Preview Content */,
+				1DA78153BB6580A41570B6DB /* Resources */,
+				65365B2DC52B840B09C2CFE4 /* Store */,
+				323A525CCD2590661E6DAEBF /* Theme */,
+				0F804C3B270CE7F8FAE0F19E /* Views */,
+			);
+			path = ChenLing;
+			sourceTree = "<group>";
+		};
+		6E919615A1D0AC326208A1FE /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				78B42D73D42102F2FFAFB2F1 /* Alarm.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B70BCA8405B2A279EB20D86A = {
+			isa = PBXGroup;
+			children = (
+				67D4F95136EE9CD7308CE2EC /* ChenLing */,
+				E43081CF3DBE8D3D1F3230D8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C5000C356D26D60D925F71FC /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				C0578819AE25E83B553E8EA6 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		E43081CF3DBE8D3D1F3230D8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				614862E1F4DA14D494B44015 /* ChenLing.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7B4DE0D09DE711D7DBD06D08 /* ChenLing */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DBF3BAB40A666B5D3CD6061A /* Build configuration list for PBXNativeTarget "ChenLing" */;
+			buildPhases = (
+				2D7FAB6D79EB3B37B7101F17 /* Sources */,
+				BBBCF582F1FC77C23E560115 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ChenLing;
+			packageProductDependencies = (
+			);
+			productName = ChenLing;
+			productReference = 614862E1F4DA14D494B44015 /* ChenLing.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		10E83752CC7C9E3BBA0D532F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = CAA5DA1B22CF0B9F32AFEEC1 /* Build configuration list for PBXProject "ChenLing" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = B70BCA8405B2A279EB20D86A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E43081CF3DBE8D3D1F3230D8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7B4DE0D09DE711D7DBD06D08 /* ChenLing */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BBBCF582F1FC77C23E560115 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2B4002FFC9015D75F4106B72 /* Assets.xcassets in Resources */,
+				AC4BF49B6D888020484FBE0B /* Preview Assets.xcassets in Resources */,
+				F5CE5FBDA07644C83EF2F126 /* alarm.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2D7FAB6D79EB3B37B7101F17 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B6BAAB7130B87399FBBC3928 /* Alarm.swift in Sources */,
+				D5639EC5A8EEF6FD92ED5B7F /* AlarmEditorView.swift in Sources */,
+				949897D8F00971875A629226 /* AlarmRinger.swift in Sources */,
+				D65B8F873F89BB693DDF2657 /* AlarmRowView.swift in Sources */,
+				9B333FD28868580A761A78A4 /* AlarmScheduler.swift in Sources */,
+				2AB5C697C159EEBFE247EB1C /* AlarmStore.swift in Sources */,
+				752A5C56D3179F3F24124FB0 /* ChenLingApp.swift in Sources */,
+				E8B3A50A1D679112A023CE6C /* ClockHeaderView.swift in Sources */,
+				03FBC1FA356BB4C1EE02D874 /* ContentView.swift in Sources */,
+				3B79D6E96817F5C5E79C40AE /* RingingView.swift in Sources */,
+				726182470E93ED94220093EB /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3C637CB57AD95B5006FC4B0E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		6628B4F4B1D4C074E82A7C92 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "晨铃";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSUserNotificationsUsageDescription = "需要通知权限，才能在闹钟时间提醒你。";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhting.chenling;
+				PRODUCT_NAME = ChenLing;
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AF6F9401E8AA38A94F369D89 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "晨铃";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSUserNotificationsUsageDescription = "需要通知权限，才能在闹钟时间提醒你。";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhting.chenling;
+				PRODUCT_NAME = ChenLing;
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BFF4B1F359D0DA6DB778FF79 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CAA5DA1B22CF0B9F32AFEEC1 /* Build configuration list for PBXProject "ChenLing" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3C637CB57AD95B5006FC4B0E /* Debug */,
+				BFF4B1F359D0DA6DB778FF79 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DBF3BAB40A666B5D3CD6061A /* Build configuration list for PBXNativeTarget "ChenLing" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6628B4F4B1D4C074E82A7C92 /* Debug */,
+				AF6F9401E8AA38A94F369D89 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 10E83752CC7C9E3BBA0D532F /* Project object */;
+}
