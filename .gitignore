@@ -1,0 +1,8 @@
+# Xcode & XcodeGen generated files
+*.xcodeproj/
+*.xcworkspace/
+build/
+DerivedData/
+.DS_Store
+*.ipa
+Config/Info.plist
