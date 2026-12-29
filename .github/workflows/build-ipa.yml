@@ -1,0 +1,83 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+    branches:
+      - '**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode environment
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Generate Xcode project
+        run: |
+          mkdir -p Config
+          xcodegen generate
+
+      - name: Build unsigned iOS app (arm64)
+        run: |
+          xcodebuild \
+            -project IOSTest.xcodeproj \
+            -scheme IOSTest \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/IOSTest.app"
+          test -d "$APP_PATH"
+          file "$APP_PATH/IOSTest"
+          rm -rf build/Payload build/IOSTest.ipa
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/
+          (cd build && zip -r -y IOSTest.ipa Payload)
+          ls -lh build/IOSTest.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: IOSTest-ipa
+          path: build/IOSTest.ipa
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="build-${GITHUB_RUN_NUMBER}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" build/IOSTest.ipa --clobber
+          else
+            gh release create "$TAG" build/IOSTest.ipa \
+              --target "$GITHUB_SHA" \
+              --title "IOSTest ${TAG}" \
+              --notes "Unsigned iOS .ipa built on macOS runner for Sideloadly testing.
+          - Branch: \`${GITHUB_REF_NAME}\`
+          - Commit: \`${GITHUB_SHA:0:7}\`
+          - Deployment Target: iOS 16.0+"
+          fi
