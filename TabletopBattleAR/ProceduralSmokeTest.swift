@@ -186,6 +186,12 @@ enum ProceduralSmokeTest {
         if !tryOnCheck.passed {
             print(tryOnCheck.details.joined(separator: "\n"))
         }
+        let holoCheck = HoloSelfCheck.run()
+        check("holo gesture projection and cast self-check", holoCheck.passed)
+        details.append(contentsOf: holoCheck.details)
+        if !holoCheck.passed {
+            print(holoCheck.details.joined(separator: "\n"))
+        }
 
         let passed = failures.isEmpty
         let summary = passed ? "程序化资源自检通过" : "程序化资源自检失败: \(failures.joined(separator: ", "))"

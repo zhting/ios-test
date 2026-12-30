@@ -102,3 +102,54 @@ jobs:
           - IPA Size: ${SIZE}
           - SHA-256: \`${SHA256}\`"
           fi
+
+  simulator-smoke-test:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build for iOS Simulator (Debug)
+        run: |
+          xcodebuild \
+            -project TabletopBattleAR.xcodeproj \
+            -scheme TabletopBattleAR \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
+            -derivedDataPath build/SimDerivedData \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Run built-in -smoke-test in iOS Simulator
+        run: |
+          set -euo pipefail
+          APP_PATH="build/SimDerivedData/Build/Products/Debug-iphonesimulator/TabletopBattleAR.app"
+          test -d "$APP_PATH"
+          UDID="$(xcrun simctl list devices available iPhone -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; ips=[x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x.get('isAvailable') and 'iPhone' in x.get('name','')]; print(ips[-1] if ips else '')")"
+          if [ -z "$UDID" ]; then
+            echo "No available iPhone simulator found"
+            exit 1
+          fi
+          echo "Booting simulator $UDID"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP_PATH"
+          OUT_LOG="build/smoke_test.log"
+          (
+            xcrun simctl launch --console-pty "$UDID" com.zhting.tabletopbattlear -smoke-test > "$OUT_LOG" 2>&1 &
+            PID=$!
+            for _ in $(seq 1 35); do
+              if grep -q "程序化资源自检" "$OUT_LOG" 2>/dev/null; then
+                sleep 1
+                break
+              fi
+              sleep 1
+            done
+            kill "$PID" 2>/dev/null || true
+          )
+          cat "$OUT_LOG"
+          grep -q "程序化资源自检通过" "$OUT_LOG"
+          grep -q "OK holo gesture projection and cast self-check" "$OUT_LOG"

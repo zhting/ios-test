@@ -103,6 +103,14 @@
 		A1000000000000000000011C /* VirtualTryOnView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000011D /* VirtualTryOnView.swift */; };
 		A1000000000000000000011E /* SimulatorTryOnPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000011F /* SimulatorTryOnPreviewView.swift */; };
 		A10000000000000000000120 /* TryOnSelfCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000121 /* TryOnSelfCheck.swift */; };
+		A10000000000000000000130 /* HoloProjectionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000131 /* HoloProjectionModels.swift */; };
+		A10000000000000000000132 /* HoloCanvasRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000133 /* HoloCanvasRenderer.swift */; };
+		A10000000000000000000134 /* HoloAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000135 /* HoloAudioEngine.swift */; };
+		A10000000000000000000136 /* HoloSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000137 /* HoloSession.swift */; };
+		A10000000000000000000138 /* HoloHUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000139 /* HoloHUDView.swift */; };
+		A1000000000000000000013A /* ARHoloView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000013B /* ARHoloView.swift */; };
+		A1000000000000000000013C /* SimulatorHoloPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000013D /* SimulatorHoloPreviewView.swift */; };
+		A1000000000000000000013E /* HoloSelfCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000013F /* HoloSelfCheck.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -199,6 +207,14 @@
 		A1000000000000000000011D /* VirtualTryOnView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VirtualTryOnView.swift; sourceTree = "<group>"; };
 		A1000000000000000000011F /* SimulatorTryOnPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorTryOnPreviewView.swift; sourceTree = "<group>"; };
 		A10000000000000000000121 /* TryOnSelfCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TryOnSelfCheck.swift; sourceTree = "<group>"; };
+		A10000000000000000000131 /* HoloProjectionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoloProjectionModels.swift; sourceTree = "<group>"; };
+		A10000000000000000000133 /* HoloCanvasRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoloCanvasRenderer.swift; sourceTree = "<group>"; };
+		A10000000000000000000135 /* HoloAudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoloAudioEngine.swift; sourceTree = "<group>"; };
+		A10000000000000000000137 /* HoloSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoloSession.swift; sourceTree = "<group>"; };
+		A10000000000000000000139 /* HoloHUDView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoloHUDView.swift; sourceTree = "<group>"; };
+		A1000000000000000000013B /* ARHoloView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARHoloView.swift; sourceTree = "<group>"; };
+		A1000000000000000000013D /* SimulatorHoloPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorHoloPreviewView.swift; sourceTree = "<group>"; };
+		A1000000000000000000013F /* HoloSelfCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoloSelfCheck.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -326,6 +342,14 @@
 				A1000000000000000000011D /* VirtualTryOnView.swift */,
 				A1000000000000000000011F /* SimulatorTryOnPreviewView.swift */,
 				A10000000000000000000121 /* TryOnSelfCheck.swift */,
+				A10000000000000000000131 /* HoloProjectionModels.swift */,
+				A10000000000000000000133 /* HoloCanvasRenderer.swift */,
+				A10000000000000000000135 /* HoloAudioEngine.swift */,
+				A10000000000000000000137 /* HoloSession.swift */,
+				A10000000000000000000139 /* HoloHUDView.swift */,
+				A1000000000000000000013B /* ARHoloView.swift */,
+				A1000000000000000000013D /* SimulatorHoloPreviewView.swift */,
+				A1000000000000000000013F /* HoloSelfCheck.swift */,
 				A100000000000000000000CF /* woman360_orbit_iframe.mp4 */,
 				A100000000000000000000B3 /* slap_bust.usdz */,
 				A100000000000000000000B5 /* LICENSE-Rocketbox.md */,
@@ -514,6 +538,14 @@
 				A1000000000000000000011C /* VirtualTryOnView.swift in Sources */,
 				A1000000000000000000011E /* SimulatorTryOnPreviewView.swift in Sources */,
 				A10000000000000000000120 /* TryOnSelfCheck.swift in Sources */,
+				A10000000000000000000130 /* HoloProjectionModels.swift in Sources */,
+				A10000000000000000000132 /* HoloCanvasRenderer.swift in Sources */,
+				A10000000000000000000134 /* HoloAudioEngine.swift in Sources */,
+				A10000000000000000000136 /* HoloSession.swift in Sources */,
+				A10000000000000000000138 /* HoloHUDView.swift in Sources */,
+				A1000000000000000000013A /* ARHoloView.swift in Sources */,
+				A1000000000000000000013C /* SimulatorHoloPreviewView.swift in Sources */,
+				A1000000000000000000013E /* HoloSelfCheck.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
