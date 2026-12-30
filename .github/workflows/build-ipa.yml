@@ -1,0 +1,104 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+    branches:
+      - '**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode environment
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Build unsigned iOS app (arm64)
+        run: |
+          xcodebuild \
+            -project TabletopBattleAR.xcodeproj \
+            -scheme TabletopBattleAR \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -configuration Release \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Verify bundle contents and package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/TabletopBattleAR.app"
+          test -d "$APP_PATH"
+          file "$APP_PATH/TabletopBattleAR"
+
+          echo "=== Verifying embedded MediaPipe frameworks ==="
+          for fw in \
+            MediaPipeTasksCommon.framework \
+            MediaPipeTasksGraphRuntime.framework \
+            MediaPipeTasksGpuRuntime.framework \
+            MediaPipeTasksRuntime.framework \
+            MediaPipeTasksVision.framework; do
+            test -d "$APP_PATH/Frameworks/$fw" || { echo "Missing framework: $fw"; exit 1; }
+          done
+
+          echo "=== Verifying bundled resources ==="
+          for res in \
+            hand_landmarker.task \
+            slap_bust.usdz \
+            LICENSE-Rocketbox.md \
+            hanfu_dancer.usdz \
+            hanfu_walk.usdz \
+            hanfu_idle.usdz \
+            woman360_orbit_iframe.mp4 \
+            m004_head_color.jpg \
+            slap_palm.wav; do
+            test -f "$APP_PATH/$res" || { echo "Missing resource: $res"; exit 1; }
+          done
+
+          rm -rf build/Payload build/TabletopBattleAR-unsigned.ipa
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/
+          (cd build && zip -r -y TabletopBattleAR-unsigned.ipa Payload)
+          ls -lh build/TabletopBattleAR-unsigned.ipa
+          shasum -a 256 build/TabletopBattleAR-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TabletopBattleAR-unsigned-ipa
+          path: build/TabletopBattleAR-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="tabletopbattlear-build-${GITHUB_RUN_NUMBER}"
+          IPA="build/TabletopBattleAR-unsigned.ipa"
+          SHA256="$(shasum -a 256 "$IPA" | awk '{print $1}')"
+          SIZE="$(ls -lh "$IPA" | awk '{print $5}')"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$IPA" --clobber
+          else
+            gh release create "$TAG" "$IPA" \
+              --target "$GITHUB_SHA" \
+              --title "TabletopBattleAR ${TAG}" \
+              --notes "Unsigned iOS IPA built on GitHub Actions macOS runner for Sideloadly / AltStore.
+
+          - Branch: \`${GITHUB_REF_NAME}\`
+          - Commit: \`${GITHUB_SHA:0:7}\`
+          - Deployment Target: iOS 16.0+
+          - IPA Size: ${SIZE}
+          - SHA-256: \`${SHA256}\`"
+          fi

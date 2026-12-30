@@ -1,0 +1,516 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+// swift-module-flags: -target arm64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 6 -O -enable-experimental-feature AccessLevelOnImport -module-name MediaPipeTasksCommon -package-name MediaPipeTasks
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+import AVFoundation
+import Accelerate
+import CoreGraphics
+import CoreMedia
+import CoreVideo
+import Foundation
+import ImageIO
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+final public class AudioData {
+  final public let format: MediaPipeTasksCommon::AudioDataFormat
+  final public var buffer: MediaPipeTasksCommon::FloatBuffer {
+    get
+  }
+  final public var bufferLength: Swift::Int {
+    get
+  }
+  public init(format: MediaPipeTasksCommon::AudioDataFormat, sampleCount: Swift::Int)
+  final public func load(buffer: MediaPipeTasksCommon::FloatBuffer, offset: Swift::Int, length: Swift::Int) throws
+  @objc deinit
+}
+public struct AudioDataFormat : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public static let defaultChannelCount: Swift::Int
+  public let channelCount: Swift::Int
+  public let sampleRate: Swift::Double
+  public init(channelCount: Swift::Int, sampleRate: Swift::Double)
+  public init(sampleRate: Swift::Double)
+  public static func == (a: MediaPipeTasksCommon::AudioDataFormat, b: MediaPipeTasksCommon::AudioDataFormat) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+final public class AudioRecord : @unchecked Swift::Sendable {
+  public static let maximumChannelCount: Swift::Int
+  final public let audioDataFormat: MediaPipeTasksCommon::AudioDataFormat
+  final public let bufferLength: Swift::Int
+  public init(audioDataFormat: MediaPipeTasksCommon::AudioDataFormat, bufferLength: Swift::Int) throws
+  final public func startRecording() throws
+  final public func stop() throws
+  final public func read(offset: Swift::Int, length: Swift::Int) throws -> MediaPipeTasksCommon::FloatBuffer
+  @objc deinit
+}
+extension MediaPipeTasksCommon::AudioData {
+  final public func load(audioRecord: MediaPipeTasksCommon::AudioRecord) throws
+}
+@frozen public enum AudioRunningMode : Swift::Int, Swift::Sendable, Swift::Equatable, Swift::Hashable, Swift::CaseIterable {
+  case audioClips
+  case audioStream
+  public var displayName: Swift::String {
+    get
+  }
+  public init?(rawValue: Swift::Int)
+  public typealias AllCases = [MediaPipeTasksCommon::AudioRunningMode]
+  public typealias RawValue = Swift::Int
+  nonisolated public static var allCases: [MediaPipeTasksCommon::AudioRunningMode] {
+    get
+  }
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+final public class FloatBuffer {
+  final public var length: Swift::Int {
+    get
+  }
+  final public var elements: [Swift::Float] {
+    get
+  }
+  convenience public init(length: Swift::Int)
+  convenience public init(data: Swift::UnsafePointer<Swift::Float>?, length: Swift::Int)
+  public init(elements: [Swift::Float])
+  final public func clear()
+  final public func copy() -> MediaPipeTasksCommon::FloatBuffer
+  final public func withUnsafeBufferPointer<Result>(_ body: (Swift::UnsafeBufferPointer<Swift::Float>) throws -> Result) rethrows -> Result
+  final public func withUnsafeMutableBufferPointer<Result>(_ body: (Swift::UnsafeMutableBufferPointer<Swift::Float>) throws -> Result) rethrows -> Result
+  @objc deinit
+}
+extension MediaPipeTasksCommon::FloatBuffer : Swift::Equatable {
+  public static func == (lhs: MediaPipeTasksCommon::FloatBuffer, rhs: MediaPipeTasksCommon::FloatBuffer) -> Swift::Bool
+}
+final public class FloatRingBuffer {
+  final public var length: Swift::Int {
+    get
+  }
+  final public var floatBuffer: MediaPipeTasksCommon::FloatBuffer {
+    get
+  }
+  public init(length: Swift::Int)
+  final public func load(floatBuffer: MediaPipeTasksCommon::FloatBuffer, offset: Swift::Int, length: Swift::Int) throws
+  final public func floatBuffer(offset: Swift::Int, length: Swift::Int) throws -> MediaPipeTasksCommon::FloatBuffer
+  final public func clear()
+  @objc deinit
+}
+public enum TasksErrorCode : Swift::Int, Swift::Sendable, Swift::Equatable, Swift::Hashable, Swift::CaseIterable {
+  case cancelled
+  case unknown
+  case invalidArgument
+  case deadlineExceeded
+  case notFound
+  case alreadyExists
+  case permissionDenied
+  case resourceExhausted
+  case failedPrecondition
+  case aborted
+  case outOfRange
+  case unimplemented
+  case internalError
+  case unavailable
+  case dataLoss
+  case unauthenticated
+  case audioRecordPermissionDenied
+  case audioRecordPermissionUndetermined
+  case audioRecordWaitingForNewMicInput
+  case audioRecordNotTappingMic
+  public var defaultDescription: Swift::String {
+    get
+  }
+  public init?(rawValue: Swift::Int)
+  public typealias AllCases = [MediaPipeTasksCommon::TasksErrorCode]
+  public typealias RawValue = Swift::Int
+  nonisolated public static var allCases: [MediaPipeTasksCommon::TasksErrorCode] {
+    get
+  }
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+public struct TasksError : Swift::Error, Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let code: MediaPipeTasksCommon::TasksErrorCode
+  public let message: Swift::String
+  public init(code: MediaPipeTasksCommon::TasksErrorCode, message: Swift::String? = nil)
+  public static func invalidArgument(_ message: Swift::String) -> MediaPipeTasksCommon::TasksError
+  public static func internalError(_ message: Swift::String) -> MediaPipeTasksCommon::TasksError
+  public static func failedPrecondition(_ message: Swift::String) -> MediaPipeTasksCommon::TasksError
+  public static func notFound(_ message: Swift::String) -> MediaPipeTasksCommon::TasksError
+  public static func unimplemented(_ message: Swift::String) -> MediaPipeTasksCommon::TasksError
+  public static func == (a: MediaPipeTasksCommon::TasksError, b: MediaPipeTasksCommon::TasksError) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+extension MediaPipeTasksCommon::TasksError : Foundation::LocalizedError {
+  public var errorDescription: Swift::String? {
+    get
+  }
+}
+extension MediaPipeTasksCommon::TasksError : Foundation::CustomNSError {
+  public static let errorDomain: Swift::String
+  public var errorCode: Swift::Int {
+    get
+  }
+  public var errorUserInfo: [Swift::String : Any] {
+    get
+  }
+}
+public struct ResultCategory : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let index: Swift::Int
+  public let score: Swift::Float
+  public let categoryName: Swift::String?
+  public let displayName: Swift::String?
+  public init(index: Swift::Int, score: Swift::Float, categoryName: Swift::String? = nil, displayName: Swift::String? = nil)
+  public static func == (a: MediaPipeTasksCommon::ResultCategory, b: MediaPipeTasksCommon::ResultCategory) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public typealias Category = MediaPipeTasksCommon::ResultCategory
+public struct Classifications : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let headIndex: Swift::Int
+  public let headName: Swift::String?
+  public let categories: [MediaPipeTasksCommon::ResultCategory]
+  public init(headIndex: Swift::Int, headName: Swift::String? = nil, categories: [MediaPipeTasksCommon::ResultCategory])
+  public static func == (a: MediaPipeTasksCommon::Classifications, b: MediaPipeTasksCommon::Classifications) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct ClassificationResult : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let classifications: [MediaPipeTasksCommon::Classifications]
+  public let timestampInMilliseconds: Swift::Int?
+  public init(classifications: [MediaPipeTasksCommon::Classifications], timestampInMilliseconds: Swift::Int? = nil)
+  public static func == (a: MediaPipeTasksCommon::ClassificationResult, b: MediaPipeTasksCommon::ClassificationResult) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct NormalizedKeypoint : Swift::Sendable, Swift::Equatable {
+  public let location: CoreFoundation::CGPoint
+  public let label: Swift::String?
+  public let score: Swift::Float?
+  public init(location: CoreFoundation::CGPoint, label: Swift::String? = nil, score: Swift::Float? = nil)
+  public static func == (a: MediaPipeTasksCommon::NormalizedKeypoint, b: MediaPipeTasksCommon::NormalizedKeypoint) -> Swift::Bool
+}
+extension MediaPipeTasksCommon::NormalizedKeypoint : Swift::Hashable {
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct Detection : Swift::Sendable, Swift::Equatable {
+  public let categories: [MediaPipeTasksCommon::ResultCategory]
+  public let boundingBox: CoreFoundation::CGRect
+  public let keypoints: [MediaPipeTasksCommon::NormalizedKeypoint]?
+  public init(categories: [MediaPipeTasksCommon::ResultCategory], boundingBox: CoreFoundation::CGRect, keypoints: [MediaPipeTasksCommon::NormalizedKeypoint]? = nil)
+  public static func == (a: MediaPipeTasksCommon::Detection, b: MediaPipeTasksCommon::Detection) -> Swift::Bool
+}
+extension MediaPipeTasksCommon::Detection : Swift::Hashable {
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct DetectionResult : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let detections: [MediaPipeTasksCommon::Detection]
+  public init(detections: [MediaPipeTasksCommon::Detection])
+  public static func == (a: MediaPipeTasksCommon::DetectionResult, b: MediaPipeTasksCommon::DetectionResult) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public protocol EmbeddingProvider {
+  func embed(content: [MediaPipeTasksCommon::TaskPart]) throws -> MediaPipeTasksCommon::EmbeddingResult
+}
+public struct Embedding : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let floatEmbedding: [Swift::Float]?
+  public let quantizedEmbedding: [Swift::UInt8]?
+  public let headIndex: Swift::Int
+  public let headName: Swift::String?
+  public init(floatEmbedding: [Swift::Float]? = nil, quantizedEmbedding: [Swift::UInt8]? = nil, headIndex: Swift::Int, headName: Swift::String? = nil)
+  public static func == (a: MediaPipeTasksCommon::Embedding, b: MediaPipeTasksCommon::Embedding) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct EmbeddingResult : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let embeddings: [MediaPipeTasksCommon::Embedding]
+  public let timestampInMilliseconds: Swift::Int?
+  public init(embeddings: [MediaPipeTasksCommon::Embedding], timestampInMilliseconds: Swift::Int? = nil)
+  public static func == (a: MediaPipeTasksCommon::EmbeddingResult, b: MediaPipeTasksCommon::EmbeddingResult) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct Landmark : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let x: Swift::Float
+  public let y: Swift::Float
+  public let z: Swift::Float
+  public let visibility: Swift::Float?
+  public let presence: Swift::Float?
+  public let name: Swift::String?
+  public init(x: Swift::Float, y: Swift::Float, z: Swift::Float, visibility: Swift::Float? = nil, presence: Swift::Float? = nil, name: Swift::String? = nil)
+  public static func == (a: MediaPipeTasksCommon::Landmark, b: MediaPipeTasksCommon::Landmark) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct NormalizedLandmark : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let x: Swift::Float
+  public let y: Swift::Float
+  public let z: Swift::Float
+  public let visibility: Swift::Float?
+  public let presence: Swift::Float?
+  public let name: Swift::String?
+  public init(x: Swift::Float, y: Swift::Float, z: Swift::Float, visibility: Swift::Float? = nil, presence: Swift::Float? = nil, name: Swift::String? = nil)
+  public static func == (a: MediaPipeTasksCommon::NormalizedLandmark, b: MediaPipeTasksCommon::NormalizedLandmark) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct Connection : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let start: Swift::Int
+  public let end: Swift::Int
+  public init(start: Swift::Int, end: Swift::Int)
+  public static func == (a: MediaPipeTasksCommon::Connection, b: MediaPipeTasksCommon::Connection) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct ClassifierOptions : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public var displayNamesLocale: Swift::String?
+  public var maxResults: Swift::Int
+  public var scoreThreshold: Swift::Float
+  public var categoryAllowlist: [Swift::String]
+  public var categoryDenylist: [Swift::String]
+  public init(displayNamesLocale: Swift::String? = nil, maxResults: Swift::Int = -1, scoreThreshold: Swift::Float = 0.0, categoryAllowlist: [Swift::String] = [], categoryDenylist: [Swift::String] = [])
+  public static func == (a: MediaPipeTasksCommon::ClassifierOptions, b: MediaPipeTasksCommon::ClassifierOptions) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct EmbedderOptions : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public var l2Normalize: Swift::Bool
+  public var quantize: Swift::Bool
+  public init(l2Normalize: Swift::Bool = false, quantize: Swift::Bool = false)
+  public static func == (a: MediaPipeTasksCommon::EmbedderOptions, b: MediaPipeTasksCommon::EmbedderOptions) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+extension MediaPipeTasksCommon::Embedding {
+  public func cosineSimilarity(with other: MediaPipeTasksCommon::Embedding) throws -> Swift::Double
+}
+public enum CosineSimilarity {
+  public static func compute(between embedding1: MediaPipeTasksCommon::Embedding, and embedding2: MediaPipeTasksCommon::Embedding) throws -> Swift::Double
+}
+public enum Delegate : Swift::Int, Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  case `default`
+  case cpu
+  case gpu
+  case npu
+  public static var isNPUAvailable: Swift::Bool {
+    get
+  }
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+public struct BaseOptions : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public var modelAssetPath: Swift::String
+  public var modelAssetBuffer: Foundation::Data?
+  public var delegate: MediaPipeTasksCommon::Delegate
+  public init(modelAssetPath: Swift::String = "", modelAssetBuffer: Foundation::Data? = nil, delegate: MediaPipeTasksCommon::Delegate = .cpu)
+  public static func == (a: MediaPipeTasksCommon::BaseOptions, b: MediaPipeTasksCommon::BaseOptions) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct TextPart : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let text: Swift::String
+  public init(text: Swift::String)
+  public static func == (a: MediaPipeTasksCommon::TextPart, b: MediaPipeTasksCommon::TextPart) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct ImagePart : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let filePath: Swift::String?
+  public let data: Foundation::Data?
+  public init(filePath: Swift::String? = nil, data: Foundation::Data? = nil)
+  public static func == (a: MediaPipeTasksCommon::ImagePart, b: MediaPipeTasksCommon::ImagePart) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct AudioPart : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let filePath: Swift::String?
+  public let data: Foundation::Data?
+  public let samples: [Swift::Float]?
+  public init(filePath: Swift::String? = nil, data: Foundation::Data? = nil, samples: [Swift::Float]? = nil)
+  public static func == (a: MediaPipeTasksCommon::AudioPart, b: MediaPipeTasksCommon::AudioPart) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum TaskPart : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  case text(MediaPipeTasksCommon::TextPart)
+  case image(MediaPipeTasksCommon::ImagePart)
+  case audio(MediaPipeTasksCommon::AudioPart)
+  public static func text(_ text: Swift::String) -> MediaPipeTasksCommon::TaskPart
+  public static func image(data: Foundation::Data) -> MediaPipeTasksCommon::TaskPart
+  public static func image(filePath: Swift::String) -> MediaPipeTasksCommon::TaskPart
+  public static func audio(samples: [Swift::Float]) -> MediaPipeTasksCommon::TaskPart
+  public static func audio(data: Foundation::Data) -> MediaPipeTasksCommon::TaskPart
+  public static func audio(filePath: Swift::String) -> MediaPipeTasksCommon::TaskPart
+  public static func == (a: MediaPipeTasksCommon::TaskPart, b: MediaPipeTasksCommon::TaskPart) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct ImageProcessingOptions : Swift::Sendable, Swift::Equatable {
+  public var regionOfInterest: CoreFoundation::CGRect?
+  public var rotationDegrees: Swift::Int
+  public init(regionOfInterest: CoreFoundation::CGRect? = nil, rotationDegrees: Swift::Int = 0)
+  public func validate() throws
+  public static func == (a: MediaPipeTasksCommon::ImageProcessingOptions, b: MediaPipeTasksCommon::ImageProcessingOptions) -> Swift::Bool
+}
+extension MediaPipeTasksCommon::ImageProcessingOptions : Swift::Hashable {
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public typealias MPImageOrientation = UIKit::UIImage.UIKit::Orientation
+@frozen public enum MPImageSourceType : Swift::Int, Swift::Sendable, Swift::Equatable, Swift::Hashable, Swift::CaseIterable {
+  case image
+  case pixelBuffer
+  case sampleBuffer
+  public init?(rawValue: Swift::Int)
+  public typealias AllCases = [MediaPipeTasksCommon::MPImageSourceType]
+  public typealias RawValue = Swift::Int
+  nonisolated public static var allCases: [MediaPipeTasksCommon::MPImageSourceType] {
+    get
+  }
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+final public class MPImage : @unchecked Swift::Sendable {
+  final public let width: CoreFoundation::CGFloat
+  final public let height: CoreFoundation::CGFloat
+  final public let imageSourceType: MediaPipeTasksCommon::MPImageSourceType
+  final public var rgbaData: [Swift::UInt8]? {
+    get
+  }
+  final public var floatData: [Swift::Float]? {
+    get
+  }
+  final public let orientation: MediaPipeTasksCommon::MPImageOrientation
+  final public var cgImage: CoreGraphics::CGImage? {
+    get
+  }
+  final public var image: UIKit::UIImage? {
+    get
+  }
+  final public var pixelBuffer: CoreVideo::CVPixelBuffer? {
+    get
+  }
+  final public var sampleBuffer: CoreMedia::CMSampleBuffer? {
+    get
+  }
+  public init(cgImage: CoreGraphics::CGImage, orientation: MediaPipeTasksCommon::MPImageOrientation = .up) throws
+  public init(uiImage: UIKit::UIImage, orientation: UIKit::UIImage.UIKit::Orientation? = nil) throws
+  public init(pixelBuffer: CoreVideo::CVPixelBuffer, orientation: MediaPipeTasksCommon::MPImageOrientation = .up) throws
+  public init(sampleBuffer: CoreMedia::CMSampleBuffer, orientation: MediaPipeTasksCommon::MPImageOrientation = .up) throws
+  public init(rgbaData: [Swift::UInt8], width: Swift::Int, height: Swift::Int) throws
+  public init(floatData: [Swift::Float], width: Swift::Int, height: Swift::Int) throws
+  @objc deinit
+}
+@frozen public enum MaskDataType : Swift::Int, Swift::Sendable, Swift::Equatable, Swift::Hashable, Swift::CaseIterable {
+  case uInt8
+  case float32
+  public init?(rawValue: Swift::Int)
+  public typealias AllCases = [MediaPipeTasksCommon::MaskDataType]
+  public typealias RawValue = Swift::Int
+  nonisolated public static var allCases: [MediaPipeTasksCommon::MaskDataType] {
+    get
+  }
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers final public class MPMask : Swift::Sendable {
+  final public let width: Swift::Int
+  final public let height: Swift::Int
+  final public let dataType: MediaPipeTasksCommon::MaskDataType
+  final public let pixelCount: Swift::Int
+  final public var uint8Elements: [Swift::UInt8] {
+    get
+  }
+  final public var float32Elements: [Swift::Float] {
+    get
+  }
+  convenience public init(uint8Data: Swift::UnsafePointer<Swift::UInt8>, width: Swift::Int, height: Swift::Int)
+  convenience public init(float32Data: Swift::UnsafePointer<Swift::Float>, width: Swift::Int, height: Swift::Int)
+  final public func withUnsafeUInt8BufferPointer<Result>(_ body: (Swift::UnsafeBufferPointer<Swift::UInt8>) throws -> Result) rethrows -> Result
+  final public func withUnsafeFloat32BufferPointer<Result>(_ body: (Swift::UnsafeBufferPointer<Swift::Float>) throws -> Result) rethrows -> Result
+  @objc deinit
+}
+extension MediaPipeTasksCommon::MPMask : Swift::Equatable {
+  public static func == (lhs: MediaPipeTasksCommon::MPMask, rhs: MediaPipeTasksCommon::MPMask) -> Swift::Bool
+}
+public typealias Mask = MediaPipeTasksCommon::MPMask
+@frozen public enum VisionRunningMode : Swift::Int, Swift::Sendable, Swift::Equatable, Swift::Hashable, Swift::CaseIterable {
+  case image
+  case video
+  case liveStream
+  public var displayName: Swift::String {
+    get
+  }
+  public init?(rawValue: Swift::Int)
+  public typealias AllCases = [MediaPipeTasksCommon::VisionRunningMode]
+  public typealias RawValue = Swift::Int
+  nonisolated public static var allCases: [MediaPipeTasksCommon::VisionRunningMode] {
+    get
+  }
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+extension MediaPipeTasksCommon::AudioRunningMode : Swift::RawRepresentable {}
+extension MediaPipeTasksCommon::AudioRunningMode : Swift::BitwiseCopyable {}
+extension MediaPipeTasksCommon::TasksErrorCode : Swift::RawRepresentable {}
+extension MediaPipeTasksCommon::Delegate : Swift::RawRepresentable {}
+extension MediaPipeTasksCommon::MPImageSourceType : Swift::RawRepresentable {}
+extension MediaPipeTasksCommon::MPImageSourceType : Swift::BitwiseCopyable {}
+extension MediaPipeTasksCommon::MaskDataType : Swift::RawRepresentable {}
+extension MediaPipeTasksCommon::MaskDataType : Swift::BitwiseCopyable {}
+extension MediaPipeTasksCommon::VisionRunningMode : Swift::RawRepresentable {}
+extension MediaPipeTasksCommon::VisionRunningMode : Swift::BitwiseCopyable {}

@@ -1,0 +1,658 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* TabletopBattleARApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000011 /* TabletopBattleARApp.swift */; };
+		A10000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000012 /* ContentView.swift */; };
+		A10000000000000000000003 /* ARBattleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000013 /* ARBattleView.swift */; };
+		A10000000000000000000004 /* BattleSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000014 /* BattleSession.swift */; };
+		A10000000000000000000005 /* SoldierFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000015 /* SoldierFactory.swift */; };
+		A10000000000000000000006 /* MeshFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000016 /* MeshFactory.swift */; };
+		A10000000000000000000007 /* HUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000017 /* HUDView.swift */; };
+		A10000000000000000000008 /* SimulatorPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000018 /* SimulatorPreviewView.swift */; };
+		A1000000000000000000000C /* Pathfinding.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001D /* Pathfinding.swift */; };
+		A1000000000000000000000D /* CombatEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001E /* CombatEffects.swift */; };
+		A1000000000000000000000E /* TacticalAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001F /* TacticalAudio.swift */; };
+		A1000000000000000000000F /* PlaneBoundary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000021 /* PlaneBoundary.swift */; };
+		A10000000000000000000022 /* BattleAssetCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000023 /* BattleAssetCache.swift */; };
+		A10000000000000000000024 /* ProceduralSmokeTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000025 /* ProceduralSmokeTest.swift */; };
+		A10000000000000000000026 /* SoldierTactics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000027 /* SoldierTactics.swift */; };
+		A10000000000000000000029 /* HomeSwitcherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000028 /* HomeSwitcherView.swift */; };
+		A1000000000000000000002B /* HanfuAssetLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000002A /* HanfuAssetLoader.swift */; };
+		A1000000000000000000002D /* HanfuDirector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000002C /* HanfuDirector.swift */; };
+		A1000000000000000000002F /* DancerHUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000002E /* DancerHUDView.swift */; };
+		A10000000000000000000035 /* DancerSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000034 /* DancerSession.swift */; };
+		A10000000000000000000037 /* ARDancerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000036 /* ARDancerView.swift */; };
+		A10000000000000000000039 /* SimulatorDancerPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000038 /* SimulatorDancerPreviewView.swift */; };
+		A10000000000000000000009 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000019 /* Assets.xcassets */; };
+		A1000000000000000000003B /* hanfu_dancer.usdz in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000003A /* hanfu_dancer.usdz */; };
+		A1000000000000000000003D /* hanfu_walk.usdz in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000003C /* hanfu_walk.usdz */; };
+		A1000000000000000000003F /* hanfu_idle.usdz in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000003E /* hanfu_idle.usdz */; };
+		A1000000000000000000000A /* ARKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001A /* ARKit.framework */; };
+		A1000000000000000000000B /* RealityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001B /* RealityKit.framework */; };
+		A1000000000000000000004C /* Vision.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1000000000000000000004B /* Vision.framework */; };
+		A10000000000000000000044 /* HandGestureClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000043 /* HandGestureClassifier.swift */; };
+		A10000000000000000000046 /* HandInteractionTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000045 /* HandInteractionTracker.swift */; };
+		A10000000000000000000048 /* HandInteractionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000047 /* HandInteractionController.swift */; };
+		A1000000000000000000004A /* HandInteractionSelfCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000049 /* HandInteractionSelfCheck.swift */; };
+		A1000000000000000000004D /* SlapSwipeDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000004E /* SlapSwipeDetector.swift */; };
+		A1000000000000000000004F /* SlapBustRig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000052 /* SlapBustRig.swift */; };
+		A10000000000000000000053 /* SlapAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000054 /* SlapAudioEngine.swift */; };
+		A10000000000000000000055 /* SlapSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000056 /* SlapSession.swift */; };
+		A10000000000000000000057 /* ARSlapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000058 /* ARSlapView.swift */; };
+		A10000000000000000000059 /* SlapHUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000005A /* SlapHUDView.swift */; };
+		A1000000000000000000005B /* SimulatorSlapPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000005C /* SimulatorSlapPreviewView.swift */; };
+		A1000000000000000000005D /* SlapSelfCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000005E /* SlapSelfCheck.swift */; };
+		A10000000000000000000080 /* OneEuroFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000081 /* OneEuroFilter.swift */; };
+		A10000000000000000000082 /* MediaPipeHandLandmarker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000083 /* MediaPipeHandLandmarker.swift */; };
+		A10000000000000000000084 /* LiDARSwipeDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000085 /* LiDARSwipeDetector.swift */; };
+		A10000000000000000000086 /* HandTrackingUpgradeSelfCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000087 /* HandTrackingUpgradeSelfCheck.swift */; };
+		A10000000000000000000088 /* hand_landmarker.task in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000089 /* hand_landmarker.task */; };
+		A1000000000000000000008A /* HandWorldJoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000008B /* HandWorldJoints.swift */; };
+		A1000000000000000000008C /* HandTrackingOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000008D /* HandTrackingOverlay.swift */; };
+		A10000000000000000000095 /* MediaPipeTasksVision.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000090 /* MediaPipeTasksVision.xcframework */; };
+		A10000000000000000000096 /* MediaPipeTasksCommon.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000091 /* MediaPipeTasksCommon.xcframework */; };
+		A10000000000000000000097 /* MediaPipeTasksRuntime.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000092 /* MediaPipeTasksRuntime.xcframework */; };
+		A10000000000000000000098 /* MediaPipeTasksGpuRuntime.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000093 /* MediaPipeTasksGpuRuntime.xcframework */; };
+		A10000000000000000000099 /* MediaPipeTasksGraphRuntime.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000094 /* MediaPipeTasksGraphRuntime.xcframework */; };
+		A100000000000000000000A0 /* MediaPipeTasksVision.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000090 /* MediaPipeTasksVision.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A100000000000000000000A1 /* MediaPipeTasksCommon.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000091 /* MediaPipeTasksCommon.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A100000000000000000000A2 /* MediaPipeTasksRuntime.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000092 /* MediaPipeTasksRuntime.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A100000000000000000000A3 /* MediaPipeTasksGpuRuntime.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000093 /* MediaPipeTasksGpuRuntime.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A100000000000000000000A4 /* MediaPipeTasksGraphRuntime.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000094 /* MediaPipeTasksGraphRuntime.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A100000000000000000000B0 /* SlapBustAssetLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000B1 /* SlapBustAssetLoader.swift */; };
+		A100000000000000000000B2 /* slap_bust.usdz in Resources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000B3 /* slap_bust.usdz */; };
+		A100000000000000000000B4 /* LICENSE-Rocketbox.md in Resources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000B5 /* LICENSE-Rocketbox.md */; };
+		A100000000000000000000B6 /* HandOcclusionRig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000B7 /* HandOcclusionRig.swift */; };
+		A100000000000000000000B8 /* SlapDamageTexture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000B9 /* SlapDamageTexture.swift */; };
+		A100000000000000000000BA /* SlapMessyHairRig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000BB /* SlapMessyHairRig.swift */; };
+		A100000000000000000000BC /* m004_head_color.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000BD /* m004_head_color.jpg */; };
+		A100000000000000000000C0 /* Woman360ChromaKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000C1 /* Woman360ChromaKey.swift */; };
+		A100000000000000000000C2 /* Woman360FrameCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000C3 /* Woman360FrameCache.swift */; };
+		A100000000000000000000C4 /* Woman360Mesh.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000C5 /* Woman360Mesh.swift */; };
+		A100000000000000000000C6 /* Woman360Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000C7 /* Woman360Session.swift */; };
+		A100000000000000000000C8 /* Woman360HUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000C9 /* Woman360HUDView.swift */; };
+		A100000000000000000000CA /* ARWoman360View.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000CB /* ARWoman360View.swift */; };
+		A100000000000000000000CC /* SimulatorWoman360PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000CD /* SimulatorWoman360PreviewView.swift */; };
+		A100000000000000000000CE /* woman360_orbit_iframe.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000CF /* woman360_orbit_iframe.mp4 */; };
+		A100000000000000000000D0 /* Woman360SelfCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000D1 /* Woman360SelfCheck.swift */; };
+		A100000000000000000000E0 /* FastSwipeRescueDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000E1 /* FastSwipeRescueDetector.swift */; };
+		A100000000000000000000E2 /* SlapPainVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000E3 /* SlapPainVoice.swift */; };
+		A100000000000000000000E4 /* pain_eh.wav in Resources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000E5 /* pain_eh.wav */; };
+		A100000000000000000000E6 /* pain_ah.wav in Resources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000E7 /* pain_ah.wav */; };
+		A100000000000000000000E8 /* pain_wu.wav in Resources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000E9 /* pain_wu.wav */; };
+		A100000000000000000000EA /* pain_si.wav in Resources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000EB /* pain_si.wav */; };
+		A100000000000000000000EC /* pain_aiyo.wav in Resources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000ED /* pain_aiyo.wav */; };
+		A100000000000000000000EE /* pain_oh.wav in Resources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000EF /* pain_oh.wav */; };
+		A100000000000000000000F0 /* pain_en.wav in Resources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000F1 /* pain_en.wav */; };
+		A100000000000000000000F2 /* pain_tong.wav in Resources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000F3 /* pain_tong.wav */; };
+		A100000000000000000000F4 /* slap_palm.wav in Resources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000F5 /* slap_palm.wav */; };
+		A100000000000000000000F8 /* BattlefieldUpgradeSelfCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000000000000000000F9 /* BattlefieldUpgradeSelfCheck.swift */; };
+		A10000000000000000000100 /* ARMeshVertexReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000101 /* ARMeshVertexReader.swift */; };
+		A10000000000000000000110 /* TryOnOutfit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000111 /* TryOnOutfit.swift */; };
+		A10000000000000000000112 /* TryOnPoseSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000113 /* TryOnPoseSolver.swift */; };
+		A10000000000000000000114 /* TryOnCompositor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000115 /* TryOnCompositor.swift */; };
+		A10000000000000000000116 /* TryOnCameraSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000117 /* TryOnCameraSession.swift */; };
+		A10000000000000000000118 /* TryOnVisionPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000119 /* TryOnVisionPipeline.swift */; };
+		A1000000000000000000011A /* TryOnController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000011B /* TryOnController.swift */; };
+		A1000000000000000000011C /* VirtualTryOnView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000011D /* VirtualTryOnView.swift */; };
+		A1000000000000000000011E /* SimulatorTryOnPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000011F /* SimulatorTryOnPreviewView.swift */; };
+		A10000000000000000000120 /* TryOnSelfCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000121 /* TryOnSelfCheck.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000010 /* TabletopBattleAR.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TabletopBattleAR.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000011 /* TabletopBattleARApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabletopBattleARApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000012 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A10000000000000000000013 /* ARBattleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARBattleView.swift; sourceTree = "<group>"; };
+		A10000000000000000000014 /* BattleSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleSession.swift; sourceTree = "<group>"; };
+		A10000000000000000000015 /* SoldierFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoldierFactory.swift; sourceTree = "<group>"; };
+		A10000000000000000000016 /* MeshFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshFactory.swift; sourceTree = "<group>"; };
+		A10000000000000000000017 /* HUDView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUDView.swift; sourceTree = "<group>"; };
+		A10000000000000000000018 /* SimulatorPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorPreviewView.swift; sourceTree = "<group>"; };
+		A10000000000000000000019 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1000000000000000000001A /* ARKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ARKit.framework; path = System/Library/Frameworks/ARKit.framework; sourceTree = SDKROOT; };
+		A1000000000000000000001B /* RealityKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = RealityKit.framework; path = System/Library/Frameworks/RealityKit.framework; sourceTree = SDKROOT; };
+		A1000000000000000000001C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1000000000000000000001D /* Pathfinding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pathfinding.swift; sourceTree = "<group>"; };
+		A1000000000000000000001E /* CombatEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombatEffects.swift; sourceTree = "<group>"; };
+		A1000000000000000000001F /* TacticalAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TacticalAudio.swift; sourceTree = "<group>"; };
+		A10000000000000000000021 /* PlaneBoundary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaneBoundary.swift; sourceTree = "<group>"; };
+		A10000000000000000000023 /* BattleAssetCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleAssetCache.swift; sourceTree = "<group>"; };
+		A10000000000000000000025 /* ProceduralSmokeTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProceduralSmokeTest.swift; sourceTree = "<group>"; };
+		A10000000000000000000027 /* SoldierTactics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoldierTactics.swift; sourceTree = "<group>"; };
+		A10000000000000000000028 /* HomeSwitcherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSwitcherView.swift; sourceTree = "<group>"; };
+		A1000000000000000000002A /* HanfuAssetLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanfuAssetLoader.swift; sourceTree = "<group>"; };
+		A1000000000000000000002C /* HanfuDirector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HanfuDirector.swift; sourceTree = "<group>"; };
+		A1000000000000000000002E /* DancerHUDView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DancerHUDView.swift; sourceTree = "<group>"; };
+		A10000000000000000000034 /* DancerSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DancerSession.swift; sourceTree = "<group>"; };
+		A10000000000000000000036 /* ARDancerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARDancerView.swift; sourceTree = "<group>"; };
+		A10000000000000000000038 /* SimulatorDancerPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorDancerPreviewView.swift; sourceTree = "<group>"; };
+		A1000000000000000000003A /* hanfu_dancer.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; name = hanfu_dancer.usdz; path = Resources/hanfu_dancer.usdz; sourceTree = "<group>"; };
+		A1000000000000000000003C /* hanfu_walk.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; name = hanfu_walk.usdz; path = Resources/hanfu_walk.usdz; sourceTree = "<group>"; };
+		A1000000000000000000003E /* hanfu_idle.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; name = hanfu_idle.usdz; path = Resources/hanfu_idle.usdz; sourceTree = "<group>"; };
+		A10000000000000000000043 /* HandGestureClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandGestureClassifier.swift; sourceTree = "<group>"; };
+		A10000000000000000000045 /* HandInteractionTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandInteractionTracker.swift; sourceTree = "<group>"; };
+		A10000000000000000000047 /* HandInteractionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandInteractionController.swift; sourceTree = "<group>"; };
+		A10000000000000000000049 /* HandInteractionSelfCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandInteractionSelfCheck.swift; sourceTree = "<group>"; };
+		A1000000000000000000004B /* Vision.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Vision.framework; path = System/Library/Frameworks/Vision.framework; sourceTree = SDKROOT; };
+		A1000000000000000000004E /* SlapSwipeDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlapSwipeDetector.swift; sourceTree = "<group>"; };
+		A10000000000000000000052 /* SlapBustRig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlapBustRig.swift; sourceTree = "<group>"; };
+		A10000000000000000000054 /* SlapAudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlapAudioEngine.swift; sourceTree = "<group>"; };
+		A10000000000000000000056 /* SlapSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlapSession.swift; sourceTree = "<group>"; };
+		A10000000000000000000058 /* ARSlapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARSlapView.swift; sourceTree = "<group>"; };
+		A1000000000000000000005A /* SlapHUDView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlapHUDView.swift; sourceTree = "<group>"; };
+		A1000000000000000000005C /* SimulatorSlapPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorSlapPreviewView.swift; sourceTree = "<group>"; };
+		A1000000000000000000005E /* SlapSelfCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlapSelfCheck.swift; sourceTree = "<group>"; };
+		A10000000000000000000081 /* OneEuroFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneEuroFilter.swift; sourceTree = "<group>"; };
+		A10000000000000000000083 /* MediaPipeHandLandmarker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPipeHandLandmarker.swift; sourceTree = "<group>"; };
+		A10000000000000000000085 /* LiDARSwipeDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiDARSwipeDetector.swift; sourceTree = "<group>"; };
+		A10000000000000000000087 /* HandTrackingUpgradeSelfCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandTrackingUpgradeSelfCheck.swift; sourceTree = "<group>"; };
+		A10000000000000000000089 /* hand_landmarker.task */ = {isa = PBXFileReference; lastKnownFileType = file; name = hand_landmarker.task; path = Resources/hand_landmarker.task; sourceTree = "<group>"; };
+		A1000000000000000000008B /* HandWorldJoints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandWorldJoints.swift; sourceTree = "<group>"; };
+		A1000000000000000000008D /* HandTrackingOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandTrackingOverlay.swift; sourceTree = "<group>"; };
+		A10000000000000000000090 /* MediaPipeTasksVision.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = MediaPipeTasksVision.xcframework; path = Vendor/MediaPipe/MediaPipeTasksVision.xcframework; sourceTree = "<group>"; };
+		A10000000000000000000091 /* MediaPipeTasksCommon.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = MediaPipeTasksCommon.xcframework; path = Vendor/MediaPipe/MediaPipeTasksCommon.xcframework; sourceTree = "<group>"; };
+		A10000000000000000000092 /* MediaPipeTasksRuntime.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = MediaPipeTasksRuntime.xcframework; path = Vendor/MediaPipe/MediaPipeTasksRuntime.xcframework; sourceTree = "<group>"; };
+		A10000000000000000000093 /* MediaPipeTasksGpuRuntime.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = MediaPipeTasksGpuRuntime.xcframework; path = Vendor/MediaPipe/MediaPipeTasksGpuRuntime.xcframework; sourceTree = "<group>"; };
+		A10000000000000000000094 /* MediaPipeTasksGraphRuntime.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = MediaPipeTasksGraphRuntime.xcframework; path = Vendor/MediaPipe/MediaPipeTasksGraphRuntime.xcframework; sourceTree = "<group>"; };
+		A100000000000000000000B1 /* SlapBustAssetLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlapBustAssetLoader.swift; sourceTree = "<group>"; };
+		A100000000000000000000B3 /* slap_bust.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; name = slap_bust.usdz; path = Resources/slap_bust.usdz; sourceTree = "<group>"; };
+		A100000000000000000000B5 /* LICENSE-Rocketbox.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = "LICENSE-Rocketbox.md"; path = Resources/LICENSE-Rocketbox.md; sourceTree = "<group>"; };
+		A100000000000000000000B7 /* HandOcclusionRig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandOcclusionRig.swift; sourceTree = "<group>"; };
+		A100000000000000000000B9 /* SlapDamageTexture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlapDamageTexture.swift; sourceTree = "<group>"; };
+		A100000000000000000000BB /* SlapMessyHairRig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlapMessyHairRig.swift; sourceTree = "<group>"; };
+		A100000000000000000000BD /* m004_head_color.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = m004_head_color.jpg; path = Resources/m004_head_color.jpg; sourceTree = "<group>"; };
+		A100000000000000000000C1 /* Woman360ChromaKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Woman360ChromaKey.swift; sourceTree = "<group>"; };
+		A100000000000000000000C3 /* Woman360FrameCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Woman360FrameCache.swift; sourceTree = "<group>"; };
+		A100000000000000000000C5 /* Woman360Mesh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Woman360Mesh.swift; sourceTree = "<group>"; };
+		A100000000000000000000C7 /* Woman360Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Woman360Session.swift; sourceTree = "<group>"; };
+		A100000000000000000000C9 /* Woman360HUDView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Woman360HUDView.swift; sourceTree = "<group>"; };
+		A100000000000000000000CB /* ARWoman360View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARWoman360View.swift; sourceTree = "<group>"; };
+		A100000000000000000000CD /* SimulatorWoman360PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorWoman360PreviewView.swift; sourceTree = "<group>"; };
+		A100000000000000000000CF /* woman360_orbit_iframe.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; name = woman360_orbit_iframe.mp4; path = Resources/woman360_orbit_iframe.mp4; sourceTree = "<group>"; };
+		A100000000000000000000D1 /* Woman360SelfCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Woman360SelfCheck.swift; sourceTree = "<group>"; };
+		A100000000000000000000E1 /* FastSwipeRescueDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastSwipeRescueDetector.swift; sourceTree = "<group>"; };
+		A100000000000000000000E3 /* SlapPainVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlapPainVoice.swift; sourceTree = "<group>"; };
+		A100000000000000000000E5 /* pain_eh.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = pain_eh.wav; path = Resources/pain_eh.wav; sourceTree = "<group>"; };
+		A100000000000000000000E7 /* pain_ah.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = pain_ah.wav; path = Resources/pain_ah.wav; sourceTree = "<group>"; };
+		A100000000000000000000E9 /* pain_wu.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = pain_wu.wav; path = Resources/pain_wu.wav; sourceTree = "<group>"; };
+		A100000000000000000000EB /* pain_si.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = pain_si.wav; path = Resources/pain_si.wav; sourceTree = "<group>"; };
+		A100000000000000000000ED /* pain_aiyo.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = pain_aiyo.wav; path = Resources/pain_aiyo.wav; sourceTree = "<group>"; };
+		A100000000000000000000EF /* pain_oh.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = pain_oh.wav; path = Resources/pain_oh.wav; sourceTree = "<group>"; };
+		A100000000000000000000F1 /* pain_en.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = pain_en.wav; path = Resources/pain_en.wav; sourceTree = "<group>"; };
+		A100000000000000000000F3 /* pain_tong.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = pain_tong.wav; path = Resources/pain_tong.wav; sourceTree = "<group>"; };
+		A100000000000000000000F5 /* slap_palm.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = slap_palm.wav; path = Resources/slap_palm.wav; sourceTree = "<group>"; };
+		A100000000000000000000F9 /* BattlefieldUpgradeSelfCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattlefieldUpgradeSelfCheck.swift; sourceTree = "<group>"; };
+		A10000000000000000000101 /* ARMeshVertexReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARMeshVertexReader.swift; sourceTree = "<group>"; };
+		A10000000000000000000111 /* TryOnOutfit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TryOnOutfit.swift; sourceTree = "<group>"; };
+		A10000000000000000000113 /* TryOnPoseSolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TryOnPoseSolver.swift; sourceTree = "<group>"; };
+		A10000000000000000000115 /* TryOnCompositor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TryOnCompositor.swift; sourceTree = "<group>"; };
+		A10000000000000000000117 /* TryOnCameraSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TryOnCameraSession.swift; sourceTree = "<group>"; };
+		A10000000000000000000119 /* TryOnVisionPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TryOnVisionPipeline.swift; sourceTree = "<group>"; };
+		A1000000000000000000011B /* TryOnController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TryOnController.swift; sourceTree = "<group>"; };
+		A1000000000000000000011D /* VirtualTryOnView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VirtualTryOnView.swift; sourceTree = "<group>"; };
+		A1000000000000000000011F /* SimulatorTryOnPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorTryOnPreviewView.swift; sourceTree = "<group>"; };
+		A10000000000000000000121 /* TryOnSelfCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TryOnSelfCheck.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A100000000000000000000A5 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				A100000000000000000000A0 /* MediaPipeTasksVision.xcframework in Embed Frameworks */,
+				A100000000000000000000A1 /* MediaPipeTasksCommon.xcframework in Embed Frameworks */,
+				A100000000000000000000A2 /* MediaPipeTasksRuntime.xcframework in Embed Frameworks */,
+				A100000000000000000000A3 /* MediaPipeTasksGpuRuntime.xcframework in Embed Frameworks */,
+				A100000000000000000000A4 /* MediaPipeTasksGraphRuntime.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A10000000000000000000020 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000000000000000000000A /* ARKit.framework in Frameworks */,
+				A1000000000000000000000B /* RealityKit.framework in Frameworks */,
+				A1000000000000000000004C /* Vision.framework in Frameworks */,
+				A10000000000000000000095 /* MediaPipeTasksVision.xcframework in Frameworks */,
+				A10000000000000000000096 /* MediaPipeTasksCommon.xcframework in Frameworks */,
+				A10000000000000000000097 /* MediaPipeTasksRuntime.xcframework in Frameworks */,
+				A10000000000000000000098 /* MediaPipeTasksGpuRuntime.xcframework in Frameworks */,
+				A10000000000000000000099 /* MediaPipeTasksGraphRuntime.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A10000000000000000000030 /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000031 /* TabletopBattleAR */,
+				A10000000000000000000032 /* Frameworks */,
+				A10000000000000000000033 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000031 /* TabletopBattleAR */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000011 /* TabletopBattleARApp.swift */,
+				A10000000000000000000012 /* ContentView.swift */,
+				A10000000000000000000013 /* ARBattleView.swift */,
+				A10000000000000000000014 /* BattleSession.swift */,
+				A10000000000000000000015 /* SoldierFactory.swift */,
+				A10000000000000000000016 /* MeshFactory.swift */,
+				A10000000000000000000017 /* HUDView.swift */,
+				A10000000000000000000018 /* SimulatorPreviewView.swift */,
+				A1000000000000000000001D /* Pathfinding.swift */,
+				A1000000000000000000001E /* CombatEffects.swift */,
+				A1000000000000000000001F /* TacticalAudio.swift */,
+				A10000000000000000000021 /* PlaneBoundary.swift */,
+				A10000000000000000000023 /* BattleAssetCache.swift */,
+				A10000000000000000000025 /* ProceduralSmokeTest.swift */,
+				A10000000000000000000027 /* SoldierTactics.swift */,
+				A10000000000000000000028 /* HomeSwitcherView.swift */,
+				A1000000000000000000002A /* HanfuAssetLoader.swift */,
+				A1000000000000000000002C /* HanfuDirector.swift */,
+				A1000000000000000000002E /* DancerHUDView.swift */,
+				A10000000000000000000034 /* DancerSession.swift */,
+				A10000000000000000000036 /* ARDancerView.swift */,
+				A10000000000000000000038 /* SimulatorDancerPreviewView.swift */,
+				A10000000000000000000043 /* HandGestureClassifier.swift */,
+				A10000000000000000000045 /* HandInteractionTracker.swift */,
+				A10000000000000000000047 /* HandInteractionController.swift */,
+				A10000000000000000000049 /* HandInteractionSelfCheck.swift */,
+				A1000000000000000000004E /* SlapSwipeDetector.swift */,
+				A10000000000000000000052 /* SlapBustRig.swift */,
+				A10000000000000000000054 /* SlapAudioEngine.swift */,
+				A10000000000000000000056 /* SlapSession.swift */,
+				A10000000000000000000058 /* ARSlapView.swift */,
+				A1000000000000000000005A /* SlapHUDView.swift */,
+				A1000000000000000000005C /* SimulatorSlapPreviewView.swift */,
+				A1000000000000000000005E /* SlapSelfCheck.swift */,
+				A10000000000000000000081 /* OneEuroFilter.swift */,
+				A10000000000000000000083 /* MediaPipeHandLandmarker.swift */,
+				A10000000000000000000085 /* LiDARSwipeDetector.swift */,
+				A10000000000000000000087 /* HandTrackingUpgradeSelfCheck.swift */,
+				A1000000000000000000008B /* HandWorldJoints.swift */,
+				A1000000000000000000008D /* HandTrackingOverlay.swift */,
+				A10000000000000000000089 /* hand_landmarker.task */,
+				A100000000000000000000B1 /* SlapBustAssetLoader.swift */,
+				A100000000000000000000B7 /* HandOcclusionRig.swift */,
+				A100000000000000000000B9 /* SlapDamageTexture.swift */,
+				A100000000000000000000BB /* SlapMessyHairRig.swift */,
+				A100000000000000000000BD /* m004_head_color.jpg */,
+				A100000000000000000000C1 /* Woman360ChromaKey.swift */,
+				A100000000000000000000C3 /* Woman360FrameCache.swift */,
+				A100000000000000000000C5 /* Woman360Mesh.swift */,
+				A100000000000000000000C7 /* Woman360Session.swift */,
+				A100000000000000000000C9 /* Woman360HUDView.swift */,
+				A100000000000000000000CB /* ARWoman360View.swift */,
+				A100000000000000000000CD /* SimulatorWoman360PreviewView.swift */,
+				A100000000000000000000D1 /* Woman360SelfCheck.swift */,
+				A100000000000000000000E1 /* FastSwipeRescueDetector.swift */,
+				A100000000000000000000E3 /* SlapPainVoice.swift */,
+				A100000000000000000000E5 /* pain_eh.wav */,
+				A100000000000000000000E7 /* pain_ah.wav */,
+				A100000000000000000000E9 /* pain_wu.wav */,
+				A100000000000000000000EB /* pain_si.wav */,
+				A100000000000000000000ED /* pain_aiyo.wav */,
+				A100000000000000000000EF /* pain_oh.wav */,
+				A100000000000000000000F1 /* pain_en.wav */,
+				A100000000000000000000F3 /* pain_tong.wav */,
+				A100000000000000000000F5 /* slap_palm.wav */,
+				A100000000000000000000F9 /* BattlefieldUpgradeSelfCheck.swift */,
+				A10000000000000000000101 /* ARMeshVertexReader.swift */,
+				A10000000000000000000111 /* TryOnOutfit.swift */,
+				A10000000000000000000113 /* TryOnPoseSolver.swift */,
+				A10000000000000000000115 /* TryOnCompositor.swift */,
+				A10000000000000000000117 /* TryOnCameraSession.swift */,
+				A10000000000000000000119 /* TryOnVisionPipeline.swift */,
+				A1000000000000000000011B /* TryOnController.swift */,
+				A1000000000000000000011D /* VirtualTryOnView.swift */,
+				A1000000000000000000011F /* SimulatorTryOnPreviewView.swift */,
+				A10000000000000000000121 /* TryOnSelfCheck.swift */,
+				A100000000000000000000CF /* woman360_orbit_iframe.mp4 */,
+				A100000000000000000000B3 /* slap_bust.usdz */,
+				A100000000000000000000B5 /* LICENSE-Rocketbox.md */,
+				A1000000000000000000003A /* hanfu_dancer.usdz */,
+				A1000000000000000000003C /* hanfu_walk.usdz */,
+				A1000000000000000000003E /* hanfu_idle.usdz */,
+				A10000000000000000000019 /* Assets.xcassets */,
+				A1000000000000000000001C /* Info.plist */,
+			);
+			path = TabletopBattleAR;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000032 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A1000000000000000000001A /* ARKit.framework */,
+				A1000000000000000000001B /* RealityKit.framework */,
+				A1000000000000000000004B /* Vision.framework */,
+				A10000000000000000000090 /* MediaPipeTasksVision.xcframework */,
+				A10000000000000000000091 /* MediaPipeTasksCommon.xcframework */,
+				A10000000000000000000092 /* MediaPipeTasksRuntime.xcframework */,
+				A10000000000000000000093 /* MediaPipeTasksGpuRuntime.xcframework */,
+				A10000000000000000000094 /* MediaPipeTasksGraphRuntime.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000033 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000010 /* TabletopBattleAR.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000000000000000000040 /* TabletopBattleAR */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000050 /* Build configuration list for PBXNativeTarget "TabletopBattleAR" */;
+			buildPhases = (
+				A10000000000000000000041 /* Sources */,
+				A10000000000000000000020 /* Frameworks */,
+				A10000000000000000000042 /* Resources */,
+				A100000000000000000000A5 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TabletopBattleAR;
+			productName = TabletopBattleAR;
+			productReference = A10000000000000000000010 /* TabletopBattleAR.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A10000000000000000000060 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					A10000000000000000000040 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = A10000000000000000000051 /* Build configuration list for PBXProject "TabletopBattleAR" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = A10000000000000000000030 /* Root */;
+			productRefGroup = A10000000000000000000033 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000040 /* TabletopBattleAR */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A10000000000000000000042 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000009 /* Assets.xcassets in Resources */,
+				A1000000000000000000003B /* hanfu_dancer.usdz in Resources */,
+				A1000000000000000000003D /* hanfu_walk.usdz in Resources */,
+				A1000000000000000000003F /* hanfu_idle.usdz in Resources */,
+				A10000000000000000000088 /* hand_landmarker.task in Resources */,
+				A100000000000000000000B2 /* slap_bust.usdz in Resources */,
+				A100000000000000000000B4 /* LICENSE-Rocketbox.md in Resources */,
+				A100000000000000000000BC /* m004_head_color.jpg in Resources */,
+				A100000000000000000000CE /* woman360_orbit_iframe.mp4 in Resources */,
+				A100000000000000000000E4 /* pain_eh.wav in Resources */,
+				A100000000000000000000E6 /* pain_ah.wav in Resources */,
+				A100000000000000000000E8 /* pain_wu.wav in Resources */,
+				A100000000000000000000EA /* pain_si.wav in Resources */,
+				A100000000000000000000EC /* pain_aiyo.wav in Resources */,
+				A100000000000000000000EE /* pain_oh.wav in Resources */,
+				A100000000000000000000F0 /* pain_en.wav in Resources */,
+				A100000000000000000000F2 /* pain_tong.wav in Resources */,
+				A100000000000000000000F4 /* slap_palm.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A10000000000000000000041 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* TabletopBattleARApp.swift in Sources */,
+				A10000000000000000000002 /* ContentView.swift in Sources */,
+				A10000000000000000000003 /* ARBattleView.swift in Sources */,
+				A10000000000000000000004 /* BattleSession.swift in Sources */,
+				A10000000000000000000005 /* SoldierFactory.swift in Sources */,
+				A10000000000000000000006 /* MeshFactory.swift in Sources */,
+				A10000000000000000000007 /* HUDView.swift in Sources */,
+				A10000000000000000000008 /* SimulatorPreviewView.swift in Sources */,
+				A1000000000000000000000C /* Pathfinding.swift in Sources */,
+				A1000000000000000000000D /* CombatEffects.swift in Sources */,
+				A1000000000000000000000E /* TacticalAudio.swift in Sources */,
+				A1000000000000000000000F /* PlaneBoundary.swift in Sources */,
+				A10000000000000000000022 /* BattleAssetCache.swift in Sources */,
+				A10000000000000000000024 /* ProceduralSmokeTest.swift in Sources */,
+				A10000000000000000000026 /* SoldierTactics.swift in Sources */,
+				A10000000000000000000029 /* HomeSwitcherView.swift in Sources */,
+				A1000000000000000000002B /* HanfuAssetLoader.swift in Sources */,
+				A1000000000000000000002D /* HanfuDirector.swift in Sources */,
+				A1000000000000000000002F /* DancerHUDView.swift in Sources */,
+				A10000000000000000000035 /* DancerSession.swift in Sources */,
+				A10000000000000000000037 /* ARDancerView.swift in Sources */,
+				A10000000000000000000039 /* SimulatorDancerPreviewView.swift in Sources */,
+				A10000000000000000000044 /* HandGestureClassifier.swift in Sources */,
+				A10000000000000000000046 /* HandInteractionTracker.swift in Sources */,
+				A10000000000000000000048 /* HandInteractionController.swift in Sources */,
+				A1000000000000000000004A /* HandInteractionSelfCheck.swift in Sources */,
+				A1000000000000000000004D /* SlapSwipeDetector.swift in Sources */,
+				A1000000000000000000004F /* SlapBustRig.swift in Sources */,
+				A10000000000000000000053 /* SlapAudioEngine.swift in Sources */,
+				A10000000000000000000055 /* SlapSession.swift in Sources */,
+				A10000000000000000000057 /* ARSlapView.swift in Sources */,
+				A10000000000000000000059 /* SlapHUDView.swift in Sources */,
+				A1000000000000000000005B /* SimulatorSlapPreviewView.swift in Sources */,
+				A1000000000000000000005D /* SlapSelfCheck.swift in Sources */,
+				A10000000000000000000080 /* OneEuroFilter.swift in Sources */,
+				A10000000000000000000082 /* MediaPipeHandLandmarker.swift in Sources */,
+				A10000000000000000000084 /* LiDARSwipeDetector.swift in Sources */,
+				A10000000000000000000086 /* HandTrackingUpgradeSelfCheck.swift in Sources */,
+				A1000000000000000000008A /* HandWorldJoints.swift in Sources */,
+				A1000000000000000000008C /* HandTrackingOverlay.swift in Sources */,
+				A100000000000000000000B0 /* SlapBustAssetLoader.swift in Sources */,
+				A100000000000000000000B6 /* HandOcclusionRig.swift in Sources */,
+				A100000000000000000000B8 /* SlapDamageTexture.swift in Sources */,
+				A100000000000000000000BA /* SlapMessyHairRig.swift in Sources */,
+				A100000000000000000000C0 /* Woman360ChromaKey.swift in Sources */,
+				A100000000000000000000C2 /* Woman360FrameCache.swift in Sources */,
+				A100000000000000000000C4 /* Woman360Mesh.swift in Sources */,
+				A100000000000000000000C6 /* Woman360Session.swift in Sources */,
+				A100000000000000000000C8 /* Woman360HUDView.swift in Sources */,
+				A100000000000000000000CA /* ARWoman360View.swift in Sources */,
+				A100000000000000000000CC /* SimulatorWoman360PreviewView.swift in Sources */,
+				A100000000000000000000D0 /* Woman360SelfCheck.swift in Sources */,
+				A100000000000000000000E0 /* FastSwipeRescueDetector.swift in Sources */,
+				A100000000000000000000E2 /* SlapPainVoice.swift in Sources */,
+				A100000000000000000000F8 /* BattlefieldUpgradeSelfCheck.swift in Sources */,
+				A10000000000000000000100 /* ARMeshVertexReader.swift in Sources */,
+				A10000000000000000000110 /* TryOnOutfit.swift in Sources */,
+				A10000000000000000000112 /* TryOnPoseSolver.swift in Sources */,
+				A10000000000000000000114 /* TryOnCompositor.swift in Sources */,
+				A10000000000000000000116 /* TryOnCameraSession.swift in Sources */,
+				A10000000000000000000118 /* TryOnVisionPipeline.swift in Sources */,
+				A1000000000000000000011A /* TryOnController.swift in Sources */,
+				A1000000000000000000011C /* VirtualTryOnView.swift in Sources */,
+				A1000000000000000000011E /* SimulatorTryOnPreviewView.swift in Sources */,
+				A10000000000000000000120 /* TryOnSelfCheck.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A10000000000000000000070 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A10000000000000000000071 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A10000000000000000000072 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGNING_ALLOWED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Vendor/MediaPipe",
+				);
+				INFOPLIST_FILE = TabletopBattleAR/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "桌面战场AR";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于识别桌面、手势，以及给镜头中的人物实时换装";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhting.tabletopbattlear;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A10000000000000000000073 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGNING_ALLOWED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Vendor/MediaPipe",
+				);
+				INFOPLIST_FILE = TabletopBattleAR/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "桌面战场AR";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于识别桌面、手势，以及给镜头中的人物实时换装";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhting.tabletopbattlear;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A10000000000000000000050 /* Build configuration list for PBXNativeTarget "TabletopBattleAR" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000072 /* Debug */,
+				A10000000000000000000073 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000051 /* Build configuration list for PBXProject "TabletopBattleAR" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000070 /* Debug */,
+				A10000000000000000000071 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A10000000000000000000060 /* Project object */;
+}

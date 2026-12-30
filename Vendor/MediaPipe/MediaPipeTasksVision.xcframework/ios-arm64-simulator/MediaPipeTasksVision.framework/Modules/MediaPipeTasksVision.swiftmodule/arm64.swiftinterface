@@ -1,0 +1,573 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+// swift-module-flags: -target arm64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 6 -O -enable-experimental-feature AccessLevelOnImport -module-name MediaPipeTasksVision -package-name MediaPipeTasks
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+import Accelerate
+import CoreGraphics
+import CoreVideo
+import Foundation
+@_exported import MediaPipeTasksCommon
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+final public class FaceDetector {
+  public init(options: MediaPipeTasksVision::FaceDetectorOptions) throws
+  convenience public init(modelPath: Swift::String) throws
+  @objc deinit
+  final public func detect(image: MediaPipeTasksCommon::MPImage, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::FaceDetectorResult
+  final public func detect(videoFrame: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::FaceDetectorResult
+  final public func detectAsync(image: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws
+}
+public struct FaceDetectorOptions : Swift::Sendable {
+  public typealias LiveStreamResultHandler = @Sendable (Swift::Result<MediaPipeTasksVision::FaceDetectorResult, any Swift::Error>, _ timestampInMilliseconds: Swift::Int) -> Swift::Void
+  public var baseOptions: MediaPipeTasksCommon::BaseOptions
+  public var runningMode: MediaPipeTasksCommon::VisionRunningMode
+  public var minDetectionConfidence: Swift::Float
+  public var minSuppressionThreshold: Swift::Float
+  public var liveStreamResultHandler: MediaPipeTasksVision::FaceDetectorOptions.MediaPipeTasksVision::LiveStreamResultHandler?
+  public init(baseOptions: MediaPipeTasksCommon::BaseOptions = BaseOptions(), runningMode: MediaPipeTasksCommon::VisionRunningMode = .image, minDetectionConfidence: Swift::Float = 0.5, minSuppressionThreshold: Swift::Float = 0.3, liveStreamResultHandler: MediaPipeTasksVision::FaceDetectorOptions.MediaPipeTasksVision::LiveStreamResultHandler? = nil)
+}
+public struct FaceDetectorResult : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let detections: [MediaPipeTasksCommon::Detection]
+  public let timestampInMilliseconds: Swift::Int
+  public init(detections: [MediaPipeTasksCommon::Detection], timestampInMilliseconds: Swift::Int = 0)
+  public static func == (a: MediaPipeTasksVision::FaceDetectorResult, b: MediaPipeTasksVision::FaceDetectorResult) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+final public class FaceLandmarker {
+  public static var lipsConnections: [MediaPipeTasksCommon::Connection] {
+    get
+  }
+  public static var leftEyeConnections: [MediaPipeTasksCommon::Connection] {
+    get
+  }
+  public static var leftEyebrowConnections: [MediaPipeTasksCommon::Connection] {
+    get
+  }
+  public static var leftIrisConnections: [MediaPipeTasksCommon::Connection] {
+    get
+  }
+  public static var rightEyeConnections: [MediaPipeTasksCommon::Connection] {
+    get
+  }
+  public static var rightEyebrowConnections: [MediaPipeTasksCommon::Connection] {
+    get
+  }
+  public static var rightIrisConnections: [MediaPipeTasksCommon::Connection] {
+    get
+  }
+  public static var faceOvalConnections: [MediaPipeTasksCommon::Connection] {
+    get
+  }
+  public static var contoursConnections: [MediaPipeTasksCommon::Connection] {
+    get
+  }
+  public static var tesselationConnections: [MediaPipeTasksCommon::Connection] {
+    get
+  }
+  public static var faceConnections: [MediaPipeTasksCommon::Connection] {
+    get
+  }
+  public init(options: MediaPipeTasksVision::FaceLandmarkerOptions) throws
+  convenience public init(modelPath: Swift::String) throws
+  @objc deinit
+  final public func detect(image: MediaPipeTasksCommon::MPImage, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::FaceLandmarkerResult
+  final public func detect(videoFrame: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::FaceLandmarkerResult
+  final public func detectAsync(image: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws
+}
+public struct FaceLandmarkerOptions : Swift::Sendable {
+  public typealias LiveStreamResultHandler = @Sendable (Swift::Result<MediaPipeTasksVision::FaceLandmarkerResult, any Swift::Error>, _ timestampInMilliseconds: Swift::Int) -> Swift::Void
+  public var baseOptions: MediaPipeTasksCommon::BaseOptions
+  public var runningMode: MediaPipeTasksCommon::VisionRunningMode
+  public var numFaces: Swift::Int
+  public var minFaceDetectionConfidence: Swift::Float
+  public var minFacePresenceConfidence: Swift::Float
+  public var minTrackingConfidence: Swift::Float
+  public var outputFaceBlendshapes: Swift::Bool
+  public var outputFacialTransformationMatrixes: Swift::Bool
+  public var liveStreamResultHandler: MediaPipeTasksVision::FaceLandmarkerOptions.MediaPipeTasksVision::LiveStreamResultHandler?
+  public init(baseOptions: MediaPipeTasksCommon::BaseOptions = BaseOptions(), runningMode: MediaPipeTasksCommon::VisionRunningMode = .image, numFaces: Swift::Int = 1, minFaceDetectionConfidence: Swift::Float = 0.5, minFacePresenceConfidence: Swift::Float = 0.5, minTrackingConfidence: Swift::Float = 0.5, outputFaceBlendshapes: Swift::Bool = false, outputFacialTransformationMatrixes: Swift::Bool = false, liveStreamResultHandler: MediaPipeTasksVision::FaceLandmarkerOptions.MediaPipeTasksVision::LiveStreamResultHandler? = nil)
+}
+public struct TransformMatrix : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let rows: Swift::Int
+  public let columns: Swift::Int
+  public let data: [Swift::Float]
+  public init(data: [Swift::Float], rows: Swift::Int, columns: Swift::Int) throws
+  public func value(atRow row: Swift::Int, column: Swift::Int) -> Swift::Float
+  public static func == (a: MediaPipeTasksVision::TransformMatrix, b: MediaPipeTasksVision::TransformMatrix) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct FaceLandmarkerResult : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let faceLandmarks: [[MediaPipeTasksCommon::NormalizedLandmark]]
+  public let faceBlendshapes: [MediaPipeTasksCommon::Classifications]
+  public let facialTransformationMatrixes: [MediaPipeTasksVision::TransformMatrix]
+  public let timestampInMilliseconds: Swift::Int
+  public init(faceLandmarks: [[MediaPipeTasksCommon::NormalizedLandmark]], faceBlendshapes: [MediaPipeTasksCommon::Classifications], facialTransformationMatrixes: [MediaPipeTasksVision::TransformMatrix], timestampInMilliseconds: Swift::Int)
+  public static func == (a: MediaPipeTasksVision::FaceLandmarkerResult, b: MediaPipeTasksVision::FaceLandmarkerResult) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum FaceLandmarksConnections {
+  public static let lips: [MediaPipeTasksCommon::Connection]
+  public static let leftEye: [MediaPipeTasksCommon::Connection]
+  public static let leftEyebrow: [MediaPipeTasksCommon::Connection]
+  public static let leftIris: [MediaPipeTasksCommon::Connection]
+  public static let rightEye: [MediaPipeTasksCommon::Connection]
+  public static let rightEyebrow: [MediaPipeTasksCommon::Connection]
+  public static let rightIris: [MediaPipeTasksCommon::Connection]
+  public static let faceOval: [MediaPipeTasksCommon::Connection]
+  public static let contours: [MediaPipeTasksCommon::Connection]
+  public static let tesselation: [MediaPipeTasksCommon::Connection]
+  public static let faceConnections: [MediaPipeTasksCommon::Connection]
+}
+final public class GestureRecognizer {
+  public init(options: MediaPipeTasksVision::GestureRecognizerOptions) throws
+  convenience public init(modelPath: Swift::String) throws
+  @objc deinit
+  final public func recognize(image: MediaPipeTasksCommon::MPImage, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::GestureRecognizerResult
+  final public func recognize(videoFrame: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::GestureRecognizerResult
+  final public func recognizeAsync(image: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws
+}
+public struct GestureRecognizerOptions : Swift::Sendable {
+  public typealias LiveStreamResultHandler = @Sendable (Swift::Result<MediaPipeTasksVision::GestureRecognizerResult, any Swift::Error>, _ timestampInMilliseconds: Swift::Int) -> Swift::Void
+  public var baseOptions: MediaPipeTasksCommon::BaseOptions
+  public var runningMode: MediaPipeTasksCommon::VisionRunningMode
+  public var numHands: Swift::Int
+  public var minHandDetectionConfidence: Swift::Float
+  public var minHandPresenceConfidence: Swift::Float
+  public var minTrackingConfidence: Swift::Float
+  public var cannedGesturesClassifierOptions: MediaPipeTasksCommon::ClassifierOptions
+  public var customGesturesClassifierOptions: MediaPipeTasksCommon::ClassifierOptions
+  public var liveStreamResultHandler: MediaPipeTasksVision::GestureRecognizerOptions.MediaPipeTasksVision::LiveStreamResultHandler?
+  public init(baseOptions: MediaPipeTasksCommon::BaseOptions = BaseOptions(), runningMode: MediaPipeTasksCommon::VisionRunningMode = .image, numHands: Swift::Int = 1, minHandDetectionConfidence: Swift::Float = 0.5, minHandPresenceConfidence: Swift::Float = 0.5, minTrackingConfidence: Swift::Float = 0.5, cannedGesturesClassifierOptions: MediaPipeTasksCommon::ClassifierOptions = ClassifierOptions(), customGesturesClassifierOptions: MediaPipeTasksCommon::ClassifierOptions = ClassifierOptions(), liveStreamResultHandler: MediaPipeTasksVision::GestureRecognizerOptions.MediaPipeTasksVision::LiveStreamResultHandler? = nil)
+}
+public struct GestureRecognizerResult : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let gestures: [[MediaPipeTasksCommon::ResultCategory]]
+  public let handedness: [[MediaPipeTasksCommon::ResultCategory]]
+  public let landmarks: [[MediaPipeTasksCommon::NormalizedLandmark]]
+  public let worldLandmarks: [[MediaPipeTasksCommon::Landmark]]
+  public let timestampInMilliseconds: Swift::Int
+  public init(gestures: [[MediaPipeTasksCommon::ResultCategory]], handedness: [[MediaPipeTasksCommon::ResultCategory]], landmarks: [[MediaPipeTasksCommon::NormalizedLandmark]], worldLandmarks: [[MediaPipeTasksCommon::Landmark]], timestampInMilliseconds: Swift::Int)
+  public static func == (a: MediaPipeTasksVision::GestureRecognizerResult, b: MediaPipeTasksVision::GestureRecognizerResult) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+final public class HandLandmarker {
+  public static let handPalmConnections: [MediaPipeTasksCommon::Connection]
+  public static let handThumbConnections: [MediaPipeTasksCommon::Connection]
+  public static let handIndexFingerConnections: [MediaPipeTasksCommon::Connection]
+  public static let handMiddleFingerConnections: [MediaPipeTasksCommon::Connection]
+  public static let handRingFingerConnections: [MediaPipeTasksCommon::Connection]
+  public static let handPinkyConnections: [MediaPipeTasksCommon::Connection]
+  public static let handConnections: [MediaPipeTasksCommon::Connection]
+  public init(options: MediaPipeTasksVision::HandLandmarkerOptions) throws
+  convenience public init(modelPath: Swift::String) throws
+  @objc deinit
+  final public func detect(image: MediaPipeTasksCommon::MPImage, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::HandLandmarkerResult
+  final public func detect(videoFrame: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::HandLandmarkerResult
+  final public func detectAsync(image: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws
+}
+public struct HandLandmarkerOptions : Swift::Sendable {
+  public typealias LiveStreamResultHandler = @Sendable (Swift::Result<MediaPipeTasksVision::HandLandmarkerResult, any Swift::Error>, _ timestampInMilliseconds: Swift::Int) -> Swift::Void
+  public var baseOptions: MediaPipeTasksCommon::BaseOptions
+  public var runningMode: MediaPipeTasksCommon::VisionRunningMode
+  public var numHands: Swift::Int
+  public var minHandDetectionConfidence: Swift::Float
+  public var minHandPresenceConfidence: Swift::Float
+  public var minTrackingConfidence: Swift::Float
+  public var liveStreamResultHandler: MediaPipeTasksVision::HandLandmarkerOptions.MediaPipeTasksVision::LiveStreamResultHandler?
+  public init(baseOptions: MediaPipeTasksCommon::BaseOptions = BaseOptions(), runningMode: MediaPipeTasksCommon::VisionRunningMode = .image, numHands: Swift::Int = 1, minHandDetectionConfidence: Swift::Float = 0.5, minHandPresenceConfidence: Swift::Float = 0.5, minTrackingConfidence: Swift::Float = 0.5, liveStreamResultHandler: MediaPipeTasksVision::HandLandmarkerOptions.MediaPipeTasksVision::LiveStreamResultHandler? = nil)
+}
+public enum HandLandmark : Swift::Int, Swift::Sendable, Swift::Equatable, Swift::Hashable, Swift::CaseIterable {
+  case wrist
+  case thumbCMC
+  case thumbMCP
+  case thumbIP
+  case thumbTip
+  case indexFingerMCP
+  case indexFingerPIP
+  case indexFingerDIP
+  case indexFingerTip
+  case middleFingerMCP
+  case middleFingerPIP
+  case middleFingerDIP
+  case middleFingerTip
+  case ringFingerMCP
+  case ringFingerPIP
+  case ringFingerDIP
+  case ringFingerTip
+  case pinkyMCP
+  case pinkyPIP
+  case pinkyDIP
+  case pinkyTip
+  public init?(rawValue: Swift::Int)
+  public typealias AllCases = [MediaPipeTasksVision::HandLandmark]
+  public typealias RawValue = Swift::Int
+  nonisolated public static var allCases: [MediaPipeTasksVision::HandLandmark] {
+    get
+  }
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+public struct HandLandmarkerResult : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let landmarks: [[MediaPipeTasksCommon::NormalizedLandmark]]
+  public let worldLandmarks: [[MediaPipeTasksCommon::Landmark]]
+  public let handedness: [[MediaPipeTasksCommon::ResultCategory]]
+  public let timestampInMilliseconds: Swift::Int
+  public init(landmarks: [[MediaPipeTasksCommon::NormalizedLandmark]], worldLandmarks: [[MediaPipeTasksCommon::Landmark]], handedness: [[MediaPipeTasksCommon::ResultCategory]], timestampInMilliseconds: Swift::Int)
+  public static func == (a: MediaPipeTasksVision::HandLandmarkerResult, b: MediaPipeTasksVision::HandLandmarkerResult) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+final public class HolisticLandmarker {
+  public init(options: MediaPipeTasksVision::HolisticLandmarkerOptions) throws
+  convenience public init(modelPath: Swift::String) throws
+  @objc deinit
+  final public func detect(image: MediaPipeTasksCommon::MPImage, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::HolisticLandmarkerResult
+  final public func detect(videoFrame: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::HolisticLandmarkerResult
+  final public func detectAsync(image: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws
+}
+public struct HolisticLandmarkerOptions : Swift::Sendable {
+  public typealias LiveStreamResultHandler = @Sendable (Swift::Result<MediaPipeTasksVision::HolisticLandmarkerResult, any Swift::Error>, _ timestampInMilliseconds: Swift::Int) -> Swift::Void
+  public var baseOptions: MediaPipeTasksCommon::BaseOptions
+  public var runningMode: MediaPipeTasksCommon::VisionRunningMode
+  public var minFaceDetectionConfidence: Swift::Float
+  public var minFaceSuppressionThreshold: Swift::Float
+  public var minFacePresenceConfidence: Swift::Float
+  public var minPoseDetectionConfidence: Swift::Float
+  public var minPoseSuppressionThreshold: Swift::Float
+  public var minPosePresenceConfidence: Swift::Float
+  public var minHandLandmarksConfidence: Swift::Float
+  public var outputFaceBlendshapes: Swift::Bool
+  public var outputPoseSegmentationMasks: Swift::Bool
+  public var liveStreamResultHandler: MediaPipeTasksVision::HolisticLandmarkerOptions.MediaPipeTasksVision::LiveStreamResultHandler?
+  public init(baseOptions: MediaPipeTasksCommon::BaseOptions = BaseOptions(), runningMode: MediaPipeTasksCommon::VisionRunningMode = .image, minFaceDetectionConfidence: Swift::Float = 0.5, minFaceSuppressionThreshold: Swift::Float = 0.3, minFacePresenceConfidence: Swift::Float = 0.5, minPoseDetectionConfidence: Swift::Float = 0.5, minPoseSuppressionThreshold: Swift::Float = 0.3, minPosePresenceConfidence: Swift::Float = 0.5, minHandLandmarksConfidence: Swift::Float = 0.5, outputFaceBlendshapes: Swift::Bool = false, outputPoseSegmentationMasks: Swift::Bool = false, liveStreamResultHandler: MediaPipeTasksVision::HolisticLandmarkerOptions.MediaPipeTasksVision::LiveStreamResultHandler? = nil)
+}
+public struct HolisticLandmarkerResult : Swift::Sendable, Swift::Equatable {
+  public let faceLandmarks: [MediaPipeTasksCommon::NormalizedLandmark]
+  public let faceBlendshapes: MediaPipeTasksCommon::Classifications?
+  public let poseLandmarks: [MediaPipeTasksCommon::NormalizedLandmark]
+  public let poseWorldLandmarks: [MediaPipeTasksCommon::Landmark]
+  public let poseSegmentationMask: MediaPipeTasksCommon::MPMask?
+  public let leftHandLandmarks: [MediaPipeTasksCommon::NormalizedLandmark]
+  public let leftHandWorldLandmarks: [MediaPipeTasksCommon::Landmark]
+  public let rightHandLandmarks: [MediaPipeTasksCommon::NormalizedLandmark]
+  public let rightHandWorldLandmarks: [MediaPipeTasksCommon::Landmark]
+  public let timestampInMilliseconds: Swift::Int
+  public init(faceLandmarks: [MediaPipeTasksCommon::NormalizedLandmark], faceBlendshapes: MediaPipeTasksCommon::Classifications? = nil, poseLandmarks: [MediaPipeTasksCommon::NormalizedLandmark], poseWorldLandmarks: [MediaPipeTasksCommon::Landmark], poseSegmentationMask: MediaPipeTasksCommon::MPMask? = nil, leftHandLandmarks: [MediaPipeTasksCommon::NormalizedLandmark], leftHandWorldLandmarks: [MediaPipeTasksCommon::Landmark], rightHandLandmarks: [MediaPipeTasksCommon::NormalizedLandmark], rightHandWorldLandmarks: [MediaPipeTasksCommon::Landmark], timestampInMilliseconds: Swift::Int = 0)
+  public static func == (a: MediaPipeTasksVision::HolisticLandmarkerResult, b: MediaPipeTasksVision::HolisticLandmarkerResult) -> Swift::Bool
+}
+final public class ImageClassifier {
+  public init(options: MediaPipeTasksVision::ImageClassifierOptions) throws
+  convenience public init(modelPath: Swift::String) throws
+  @objc deinit
+  final public func classify(image: MediaPipeTasksCommon::MPImage, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::ImageClassifierResult
+  final public func classify(videoFrame: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::ImageClassifierResult
+  final public func classifyAsync(image: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws
+}
+public struct ImageClassifierOptions : Swift::Sendable {
+  public typealias LiveStreamResultHandler = @Sendable (Swift::Result<MediaPipeTasksVision::ImageClassifierResult, any Swift::Error>, _ timestampInMilliseconds: Swift::Int) -> Swift::Void
+  public var baseOptions: MediaPipeTasksCommon::BaseOptions
+  public var runningMode: MediaPipeTasksCommon::VisionRunningMode
+  public var displayNamesLocale: Swift::String
+  public var maxResults: Swift::Int
+  public var scoreThreshold: Swift::Float
+  public var categoryAllowlist: [Swift::String]
+  public var categoryDenylist: [Swift::String]
+  public var liveStreamResultHandler: MediaPipeTasksVision::ImageClassifierOptions.MediaPipeTasksVision::LiveStreamResultHandler?
+  public init(baseOptions: MediaPipeTasksCommon::BaseOptions = BaseOptions(), runningMode: MediaPipeTasksCommon::VisionRunningMode = .image, displayNamesLocale: Swift::String = "en", maxResults: Swift::Int = -1, scoreThreshold: Swift::Float = 0.0, categoryAllowlist: [Swift::String] = [], categoryDenylist: [Swift::String] = [], liveStreamResultHandler: MediaPipeTasksVision::ImageClassifierOptions.MediaPipeTasksVision::LiveStreamResultHandler? = nil)
+}
+public struct ImageClassifierResult : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let classificationResult: MediaPipeTasksCommon::ClassificationResult
+  public let timestampInMilliseconds: Swift::Int
+  public init(classificationResult: MediaPipeTasksCommon::ClassificationResult, timestampInMilliseconds: Swift::Int)
+  public static func == (a: MediaPipeTasksVision::ImageClassifierResult, b: MediaPipeTasksVision::ImageClassifierResult) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+final public class ImageEmbedder {
+  public init(options: MediaPipeTasksVision::ImageEmbedderOptions) throws
+  convenience public init(modelPath: Swift::String) throws
+  @objc deinit
+  final public func embed(image: MediaPipeTasksCommon::MPImage, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::ImageEmbedderResult
+  final public func embed(videoFrame: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::ImageEmbedderResult
+  final public func embedAsync(image: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws
+  final public func close() throws
+  public static func cosineSimilarity(embedding1: MediaPipeTasksCommon::Embedding, embedding2: MediaPipeTasksCommon::Embedding) throws -> Swift::Double
+}
+public struct ImageEmbedderOptions : Swift::Sendable {
+  public typealias LiveStreamResultHandler = @Sendable (Swift::Result<MediaPipeTasksVision::ImageEmbedderResult, any Swift::Error>, _ timestampInMilliseconds: Swift::Int) -> Swift::Void
+  public var baseOptions: MediaPipeTasksCommon::BaseOptions
+  public var runningMode: MediaPipeTasksCommon::VisionRunningMode
+  public var l2Normalize: Swift::Bool
+  public var quantize: Swift::Bool
+  public var liveStreamResultHandler: MediaPipeTasksVision::ImageEmbedderOptions.MediaPipeTasksVision::LiveStreamResultHandler?
+  public init(baseOptions: MediaPipeTasksCommon::BaseOptions = BaseOptions(), runningMode: MediaPipeTasksCommon::VisionRunningMode = .image, l2Normalize: Swift::Bool = false, quantize: Swift::Bool = false, liveStreamResultHandler: MediaPipeTasksVision::ImageEmbedderOptions.MediaPipeTasksVision::LiveStreamResultHandler? = nil)
+}
+public struct ImageEmbedderResult : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let embeddingResult: MediaPipeTasksCommon::EmbeddingResult
+  public let timestampInMilliseconds: Swift::Int
+  public init(embeddingResult: MediaPipeTasksCommon::EmbeddingResult, timestampInMilliseconds: Swift::Int = 0)
+  public static func == (a: MediaPipeTasksVision::ImageEmbedderResult, b: MediaPipeTasksVision::ImageEmbedderResult) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+final public class ImageSegmenter {
+  final public let labels: [Swift::String]
+  public init(options: MediaPipeTasksVision::ImageSegmenterOptions) throws
+  convenience public init(modelPath: Swift::String) throws
+  @objc deinit
+  final public func segment(image: MediaPipeTasksCommon::MPImage, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::ImageSegmenterResult
+  final public func segment(videoFrame: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::ImageSegmenterResult
+  final public func segmentAsync(image: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws
+}
+public struct ImageSegmenterOptions : Swift::Sendable {
+  public typealias LiveStreamResultHandler = @Sendable (Swift::Result<MediaPipeTasksVision::ImageSegmenterResult, any Swift::Error>, _ timestampInMilliseconds: Swift::Int) -> Swift::Void
+  public var baseOptions: MediaPipeTasksCommon::BaseOptions
+  public var runningMode: MediaPipeTasksCommon::VisionRunningMode
+  public var displayNamesLocale: Swift::String
+  public var outputConfidenceMasks: Swift::Bool
+  public var outputCategoryMask: Swift::Bool
+  public var liveStreamResultHandler: MediaPipeTasksVision::ImageSegmenterOptions.MediaPipeTasksVision::LiveStreamResultHandler?
+  public init(baseOptions: MediaPipeTasksCommon::BaseOptions = BaseOptions(), runningMode: MediaPipeTasksCommon::VisionRunningMode = .image, displayNamesLocale: Swift::String = "en", outputConfidenceMasks: Swift::Bool = true, outputCategoryMask: Swift::Bool = false, liveStreamResultHandler: MediaPipeTasksVision::ImageSegmenterOptions.MediaPipeTasksVision::LiveStreamResultHandler? = nil)
+}
+public struct ImageSegmenterResult : Swift::Sendable, Swift::Equatable {
+  public let confidenceMasks: [MediaPipeTasksCommon::MPMask]?
+  public let categoryMask: MediaPipeTasksCommon::MPMask?
+  public let qualityScores: [Swift::Float]
+  public let timestampInMilliseconds: Swift::Int
+  public init(confidenceMasks: [MediaPipeTasksCommon::MPMask]?, categoryMask: MediaPipeTasksCommon::MPMask?, qualityScores: [Swift::Float], timestampInMilliseconds: Swift::Int)
+  public static func == (a: MediaPipeTasksVision::ImageSegmenterResult, b: MediaPipeTasksVision::ImageSegmenterResult) -> Swift::Bool
+}
+public enum BrushMode : Swift::Sendable, Swift::Equatable, Swift::Hashable, Swift::CaseIterable {
+  case unspecified
+  case positive
+  case negative
+  case lasso
+  public static func == (a: MediaPipeTasksVision::BrushMode, b: MediaPipeTasksVision::BrushMode) -> Swift::Bool
+  public typealias AllCases = [MediaPipeTasksVision::BrushMode]
+  nonisolated public static var allCases: [MediaPipeTasksVision::BrushMode] {
+    get
+  }
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+final public class InteractiveSegmenter {
+  public init(options: MediaPipeTasksVision::InteractiveSegmenterOptions) throws
+  convenience public init(modelPath: Swift::String) throws
+  @objc deinit
+  final public func set(image: MediaPipeTasksCommon::MPImage) throws
+  final public func segment(strokes: [MediaPipeTasksVision::Stroke]) throws -> MediaPipeTasksCommon::MPImage
+}
+public struct InteractiveSegmenterOptions : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public var baseOptions: MediaPipeTasksCommon::BaseOptions
+  public init(baseOptions: MediaPipeTasksCommon::BaseOptions = BaseOptions())
+  public static func == (a: MediaPipeTasksVision::InteractiveSegmenterOptions, b: MediaPipeTasksVision::InteractiveSegmenterOptions) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct Stroke : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public var points: [MediaPipeTasksCommon::NormalizedKeypoint]
+  public var brushMode: MediaPipeTasksVision::BrushMode
+  public var isCompleted: Swift::Bool
+  public init(points: [MediaPipeTasksCommon::NormalizedKeypoint], brushMode: MediaPipeTasksVision::BrushMode, isCompleted: Swift::Bool = true)
+  public static func == (a: MediaPipeTasksVision::Stroke, b: MediaPipeTasksVision::Stroke) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+final public class MaskTracker {
+  final public let supportsStrokes: Swift::Bool
+  public init(options: MediaPipeTasksVision::MaskTrackerOptions) throws
+  convenience public init(modelPath: Swift::String) throws
+  @objc deinit
+  final public func addObject(id: Swift::Int, selection: MediaPipeTasksVision::ObjectSelection) throws
+  final public func addObject(id: Swift::Int, mask: MediaPipeTasksCommon::MPImage) throws
+  final public func addObject(id: Swift::Int, strokes: MediaPipeTasksVision::StrokeSelection) throws
+  final public func updateObject(id: Swift::Int, selection: MediaPipeTasksVision::ObjectSelection) throws
+  final public func updateObject(id: Swift::Int, mask: MediaPipeTasksCommon::MPImage) throws
+  final public func updateObject(id: Swift::Int, strokes: MediaPipeTasksVision::StrokeSelection) throws
+  final public func removeObject(id: Swift::Int) throws
+  final public func reset() throws
+  final public func track(videoFrame: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int) throws -> MediaPipeTasksVision::MaskTrackerResult
+  final public func trackAsync(image: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int) throws
+}
+@frozen public enum MaskTrackerMaskType : Swift::Int, Swift::Sendable, Swift::Equatable, Swift::Hashable, Swift::CaseIterable {
+  case none
+  case objectMasks
+  case categoryMask
+  case packedBinaryMasks
+  case rawLogits
+  public init?(rawValue: Swift::Int)
+  public typealias AllCases = [MediaPipeTasksVision::MaskTrackerMaskType]
+  public typealias RawValue = Swift::Int
+  nonisolated public static var allCases: [MediaPipeTasksVision::MaskTrackerMaskType] {
+    get
+  }
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+public struct MaskTrackerMaskColor : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public var r: Swift::Float
+  public var g: Swift::Float
+  public var b: Swift::Float
+  public var a: Swift::Float
+  public init(r: Swift::Float, g: Swift::Float, b: Swift::Float, a: Swift::Float)
+  public static func == (a: MediaPipeTasksVision::MaskTrackerMaskColor, b: MediaPipeTasksVision::MaskTrackerMaskColor) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct MaskTrackerOptions : Swift::Sendable {
+  public typealias LiveStreamResultHandler = @Sendable (Swift::Result<MediaPipeTasksVision::MaskTrackerResult, any Swift::Error>, _ timestampInMilliseconds: Swift::Int) -> Swift::Void
+  public var baseOptions: MediaPipeTasksCommon::BaseOptions
+  public var runningMode: MediaPipeTasksCommon::VisionRunningMode
+  public var maskType: MediaPipeTasksVision::MaskTrackerMaskType
+  public var maskColors: [MediaPipeTasksVision::MaskTrackerMaskColor]
+  public var enableROITracking: Swift::Bool
+  public var cacheDirectory: Swift::String?
+  public var liveStreamResultHandler: MediaPipeTasksVision::MaskTrackerOptions.MediaPipeTasksVision::LiveStreamResultHandler?
+  public init(baseOptions: MediaPipeTasksCommon::BaseOptions = BaseOptions(), runningMode: MediaPipeTasksCommon::VisionRunningMode = .video, maskType: MediaPipeTasksVision::MaskTrackerMaskType = .objectMasks, maskColors: [MediaPipeTasksVision::MaskTrackerMaskColor] = [], enableROITracking: Swift::Bool = true, cacheDirectory: Swift::String? = nil, liveStreamResultHandler: MediaPipeTasksVision::MaskTrackerOptions.MediaPipeTasksVision::LiveStreamResultHandler? = nil)
+}
+public struct MaskTrackerResult : Swift::Sendable {
+  public struct TrackedObject : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+    public let id: Swift::Int
+    public let score: Swift::Float
+    public let iouPrediction: Swift::Float
+    public let boundingBox: CoreFoundation::CGRect
+    public init(id: Swift::Int, score: Swift::Float, iouPrediction: Swift::Float, boundingBox: CoreFoundation::CGRect)
+    public func hash(into hasher: inout Swift::Hasher)
+    public static func == (a: MediaPipeTasksVision::MaskTrackerResult.MediaPipeTasksVision::TrackedObject, b: MediaPipeTasksVision::MaskTrackerResult.MediaPipeTasksVision::TrackedObject) -> Swift::Bool
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+  public let trackedObjects: [MediaPipeTasksVision::MaskTrackerResult.MediaPipeTasksVision::TrackedObject]
+  public let masks: [MediaPipeTasksCommon::MPImage]
+  public let roi: CoreFoundation::CGRect
+  public let prevROI: CoreFoundation::CGRect
+  public let timestampInMilliseconds: Swift::Int
+  public init(trackedObjects: [MediaPipeTasksVision::MaskTrackerResult.MediaPipeTasksVision::TrackedObject], masks: [MediaPipeTasksCommon::MPImage], roi: CoreFoundation::CGRect, prevROI: CoreFoundation::CGRect = .zero, timestampInMilliseconds: Swift::Int)
+}
+public struct ObjectSelection : Swift::Sendable, Swift::Equatable {
+  public let positivePoints: [MediaPipeTasksCommon::NormalizedKeypoint]
+  public let negativePoints: [MediaPipeTasksCommon::NormalizedKeypoint]
+  public let box: CoreFoundation::CGRect?
+  public init(positivePoint: CoreFoundation::CGPoint)
+  public init(positivePoints: [MediaPipeTasksCommon::NormalizedKeypoint] = [], negativePoints: [MediaPipeTasksCommon::NormalizedKeypoint] = [], box: CoreFoundation::CGRect? = nil) throws
+  public init(box: CoreFoundation::CGRect)
+  public static func == (a: MediaPipeTasksVision::ObjectSelection, b: MediaPipeTasksVision::ObjectSelection) -> Swift::Bool
+}
+extension MediaPipeTasksVision::ObjectSelection : Swift::Hashable {
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct StrokeSelection : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public struct Stroke : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+    public let points: [CoreFoundation::CGPoint]
+    public init(points: [CoreFoundation::CGPoint])
+    public static func == (a: MediaPipeTasksVision::StrokeSelection.MediaPipeTasksVision::Stroke, b: MediaPipeTasksVision::StrokeSelection.MediaPipeTasksVision::Stroke) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+  public let positiveStrokes: [MediaPipeTasksVision::StrokeSelection.MediaPipeTasksVision::Stroke]
+  public let negativeStrokes: [MediaPipeTasksVision::StrokeSelection.MediaPipeTasksVision::Stroke]
+  public init(positiveStroke points: [CoreFoundation::CGPoint]) throws
+  public init(positiveStrokes: [MediaPipeTasksVision::StrokeSelection.MediaPipeTasksVision::Stroke] = [], negativeStrokes: [MediaPipeTasksVision::StrokeSelection.MediaPipeTasksVision::Stroke] = []) throws
+  public static func == (a: MediaPipeTasksVision::StrokeSelection, b: MediaPipeTasksVision::StrokeSelection) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+final public class ObjectDetector {
+  public init(options: MediaPipeTasksVision::ObjectDetectorOptions) throws
+  convenience public init(modelPath: Swift::String) throws
+  @objc deinit
+  final public func detect(image: MediaPipeTasksCommon::MPImage, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::ObjectDetectorResult
+  final public func detect(videoFrame: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::ObjectDetectorResult
+  final public func detectAsync(image: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws
+}
+public struct ObjectDetectorOptions : Swift::Sendable {
+  public typealias LiveStreamResultHandler = @Sendable (Swift::Result<MediaPipeTasksVision::ObjectDetectorResult, any Swift::Error>, _ timestampInMilliseconds: Swift::Int) -> Swift::Void
+  public var baseOptions: MediaPipeTasksCommon::BaseOptions
+  public var runningMode: MediaPipeTasksCommon::VisionRunningMode
+  public var displayNamesLocale: Swift::String
+  public var maxResults: Swift::Int
+  public var scoreThreshold: Swift::Float
+  public var categoryAllowlist: [Swift::String]
+  public var categoryDenylist: [Swift::String]
+  public var liveStreamResultHandler: MediaPipeTasksVision::ObjectDetectorOptions.MediaPipeTasksVision::LiveStreamResultHandler?
+  public init(baseOptions: MediaPipeTasksCommon::BaseOptions = BaseOptions(), runningMode: MediaPipeTasksCommon::VisionRunningMode = .image, displayNamesLocale: Swift::String = "en", maxResults: Swift::Int = -1, scoreThreshold: Swift::Float = 0.0, categoryAllowlist: [Swift::String] = [], categoryDenylist: [Swift::String] = [], liveStreamResultHandler: MediaPipeTasksVision::ObjectDetectorOptions.MediaPipeTasksVision::LiveStreamResultHandler? = nil)
+}
+public struct ObjectDetectorResult : Swift::Sendable, Swift::Equatable, Swift::Hashable {
+  public let detections: [MediaPipeTasksCommon::Detection]
+  public let timestampInMilliseconds: Swift::Int
+  public init(detections: [MediaPipeTasksCommon::Detection], timestampInMilliseconds: Swift::Int)
+  public static func == (a: MediaPipeTasksVision::ObjectDetectorResult, b: MediaPipeTasksVision::ObjectDetectorResult) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+final public class PoseLandmarker {
+  public static let poseLandmarks: [MediaPipeTasksCommon::Connection]
+  public init(options: MediaPipeTasksVision::PoseLandmarkerOptions) throws
+  convenience public init(modelPath: Swift::String) throws
+  @objc deinit
+  final public func detect(image: MediaPipeTasksCommon::MPImage, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::PoseLandmarkerResult
+  final public func detect(videoFrame: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws -> MediaPipeTasksVision::PoseLandmarkerResult
+  final public func detectAsync(image: MediaPipeTasksCommon::MPImage, timestampInMilliseconds: Swift::Int, imageProcessingOptions: MediaPipeTasksCommon::ImageProcessingOptions? = nil) throws
+}
+public struct PoseLandmarkerOptions : Swift::Sendable {
+  public typealias LiveStreamResultHandler = @Sendable (Swift::Result<MediaPipeTasksVision::PoseLandmarkerResult, any Swift::Error>, _ timestampInMilliseconds: Swift::Int) -> Swift::Void
+  public var baseOptions: MediaPipeTasksCommon::BaseOptions
+  public var runningMode: MediaPipeTasksCommon::VisionRunningMode
+  public var numPoses: Swift::Int
+  public var minPoseDetectionConfidence: Swift::Float
+  public var minPosePresenceConfidence: Swift::Float
+  public var minTrackingConfidence: Swift::Float
+  public var outputSegmentationMasks: Swift::Bool
+  public var liveStreamResultHandler: MediaPipeTasksVision::PoseLandmarkerOptions.MediaPipeTasksVision::LiveStreamResultHandler?
+  public init(baseOptions: MediaPipeTasksCommon::BaseOptions = BaseOptions(), runningMode: MediaPipeTasksCommon::VisionRunningMode = .image, numPoses: Swift::Int = 1, minPoseDetectionConfidence: Swift::Float = 0.5, minPosePresenceConfidence: Swift::Float = 0.5, minTrackingConfidence: Swift::Float = 0.5, outputSegmentationMasks: Swift::Bool = false, liveStreamResultHandler: MediaPipeTasksVision::PoseLandmarkerOptions.MediaPipeTasksVision::LiveStreamResultHandler? = nil)
+}
+public struct PoseLandmarkerResult : Swift::Sendable, Swift::Equatable {
+  public let landmarks: [[MediaPipeTasksCommon::NormalizedLandmark]]
+  public let worldLandmarks: [[MediaPipeTasksCommon::Landmark]]
+  public let segmentationMasks: [MediaPipeTasksCommon::MPMask]?
+  public let timestampInMilliseconds: Swift::Int
+  public init(landmarks: [[MediaPipeTasksCommon::NormalizedLandmark]], worldLandmarks: [[MediaPipeTasksCommon::Landmark]], segmentationMasks: [MediaPipeTasksCommon::MPMask]? = nil, timestampInMilliseconds: Swift::Int)
+  public static func == (a: MediaPipeTasksVision::PoseLandmarkerResult, b: MediaPipeTasksVision::PoseLandmarkerResult) -> Swift::Bool
+}
+extension MediaPipeTasksVision::HandLandmark : Swift::RawRepresentable {}
+extension MediaPipeTasksVision::MaskTrackerMaskType : Swift::RawRepresentable {}
+extension MediaPipeTasksVision::MaskTrackerMaskType : Swift::BitwiseCopyable {}

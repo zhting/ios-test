@@ -1,0 +1,5 @@
+framework module MediaPipeTasksGraphRuntime {
+  export *
+  use "MediaPipeTasksRuntime"
+  use "MediaPipeTasksGpuRuntime"
+}
