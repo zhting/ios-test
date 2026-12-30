@@ -642,8 +642,8 @@ enum HoloCanvasRenderer {
                 let wave = sin(t * 3.0 + CGFloat(s) * 0.9) * 14
                 ctx.addCurve(
                     to: CGPoint(x: sx + wave, y: min(rect.maxY - 8, cy + rect.height * 0.42)),
-                    controlPoint1: CGPoint(x: sx - wave * 0.7, y: cy + rect.height * 0.14),
-                    controlPoint2: CGPoint(x: sx + wave * 0.8, y: cy + rect.height * 0.28)
+                    control1: CGPoint(x: sx - wave * 0.7, y: cy + rect.height * 0.14),
+                    control2: CGPoint(x: sx + wave * 0.8, y: cy + rect.height * 0.28)
                 )
                 ctx.strokePath()
             }
