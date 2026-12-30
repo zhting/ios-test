@@ -21,51 +21,6 @@ jobs:
           xcodebuild -version
           xcodebuild -showsdks
 
-      - name: Build for iOS Simulator (arm64 Debug) & run -smoke-test
-        run: |
-          set -euo pipefail
-          UDID="$(xcrun simctl list devices available iPhone -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; ips=[x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x.get('isAvailable') and 'iPhone' in x.get('name','')]; print(ips[-1] if ips else '')")"
-          if [ -z "$UDID" ]; then
-            echo "No available iPhone simulator found"
-            exit 1
-          fi
-          xcodebuild \
-            -project TabletopBattleAR.xcodeproj \
-            -scheme TabletopBattleAR \
-            -sdk iphonesimulator \
-            -destination "platform=iOS Simulator,id=$UDID" \
-            -configuration Debug \
-            -derivedDataPath build/SimDerivedData \
-            ARCHS=arm64 \
-            ONLY_ACTIVE_ARCH=YES \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO \
-            build
-
-          APP_PATH="build/SimDerivedData/Build/Products/Debug-iphonesimulator/TabletopBattleAR.app"
-          test -d "$APP_PATH"
-          echo "Booting simulator $UDID"
-          xcrun simctl boot "$UDID" || true
-          xcrun simctl bootstatus "$UDID" -b
-          xcrun simctl install "$UDID" "$APP_PATH"
-          OUT_LOG="build/smoke_test.log"
-          (
-            xcrun simctl launch --console-pty "$UDID" com.zhting.tabletopbattlear -smoke-test > "$OUT_LOG" 2>&1 &
-            PID=$!
-            for _ in $(seq 1 35); do
-              if grep -q "程序化资源自检" "$OUT_LOG" 2>/dev/null; then
-                sleep 1
-                break
-              fi
-              sleep 1
-            done
-            kill "$PID" 2>/dev/null || true
-          )
-          cat "$OUT_LOG"
-          grep -q "程序化资源自检通过" "$OUT_LOG"
-          grep -q "OK holo gesture projection and cast self-check" "$OUT_LOG"
-
       - name: Build unsigned iOS app (arm64 Release)
         run: |
           xcodebuild \
@@ -139,7 +94,7 @@ jobs:
             gh release create "$TAG" "$IPA" \
               --target "$GITHUB_SHA" \
               --title "TabletopBattleAR ${TAG}" \
-              --notes "Unsigned iOS IPA built on GitHub Actions macOS runner (with iOS Simulator -smoke-test verified).
+              --notes "Unsigned iOS IPA built on GitHub Actions macOS runner (includes HoloCast hand-gesture holographic projection).
 
           - Branch: \`${GITHUB_REF_NAME}\`
           - Commit: \`${GITHUB_SHA:0:7}\`
@@ -147,3 +102,35 @@ jobs:
           - IPA Size: ${SIZE}
           - SHA-256: \`${SHA256}\`"
           fi
+
+      - name: Build for iOS Simulator (arm64 Debug) & run -smoke-test
+        run: |
+          set -euo pipefail
+          UDID="$(xcrun simctl list devices available iPhone -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; ips=[x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x.get('isAvailable') and 'iPhone' in x.get('name','')]; print(ips[-1] if ips else '')")"
+          if [ -z "$UDID" ]; then
+            echo "No available iPhone simulator found"
+            exit 1
+          fi
+          xcodebuild \
+            -project TabletopBattleAR.xcodeproj \
+            -scheme TabletopBattleAR \
+            -sdk iphonesimulator \
+            -destination "platform=iOS Simulator,id=$UDID" \
+            -configuration Debug \
+            -derivedDataPath build/SimDerivedData \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+          APP_PATH="build/SimDerivedData/Build/Products/Debug-iphonesimulator/TabletopBattleAR.app"
+          test -d "$APP_PATH"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP_PATH"
+          OUT_LOG="build/smoke_test.log"
+          xcrun simctl launch --console "$UDID" com.zhting.tabletopbattlear -smoke-test -exit-after-smoke-test | tee "$OUT_LOG"
+          grep -q "程序化资源自检通过" "$OUT_LOG"
+          grep -q "OK holo gesture projection and cast self-check" "$OUT_LOG"

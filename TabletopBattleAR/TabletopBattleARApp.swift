@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 
 @main
@@ -9,6 +10,10 @@ struct TabletopBattleARApp: App {
             print(report.summary)
             for line in report.details {
                 print(line)
+            }
+            fflush(stdout)
+            if ProcessInfo.processInfo.arguments.contains("-exit-after-smoke-test") {
+                exit(report.passed ? 0 : 1)
             }
         }
         #endif
