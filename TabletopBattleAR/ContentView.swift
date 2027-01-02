@@ -13,7 +13,8 @@ struct ContentView: View {
                     onPickSlap: { scene = .slap },
                     onPickWoman360: { scene = .woman360 },
                     onPickTryOn: { scene = .tryOn },
-                    onPickHoloCast: { scene = .holoCast }
+                    onPickHoloCast: { scene = .holoCast },
+                    onPickFireworks: { scene = .fireworks }
                 )
             case .battlefield:
                 battlefieldScene
@@ -27,6 +28,8 @@ struct ContentView: View {
                 tryOnScene
             case .holoCast:
                 holoCastScene
+            case .fireworks:
+                fireworksScene
             }
         }
     }
@@ -82,6 +85,15 @@ struct ContentView: View {
         SimulatorHoloPreviewView(onSwitchScene: { scene = .home })
         #else
         ARHoloScreen(onSwitchScene: { scene = .home })
+        #endif
+    }
+
+    @ViewBuilder
+    private var fireworksScene: some View {
+        #if targetEnvironment(simulator)
+        SimulatorFireworkPreviewView(onSwitchScene: { scene = .home })
+        #else
+        ARFireworkScreen(onSwitchScene: { scene = .home })
         #endif
     }
 }

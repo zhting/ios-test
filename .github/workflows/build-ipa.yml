@@ -94,7 +94,7 @@ jobs:
             gh release create "$TAG" "$IPA" \
               --target "$GITHUB_SHA" \
               --title "TabletopBattleAR ${TAG}" \
-              --notes "Unsigned iOS IPA built on GitHub Actions macOS runner (includes HoloCast hand-gesture holographic projection).
+              --notes "Unsigned iOS IPA built on GitHub Actions macOS runner (includes HoloCast & MR Bottle Fireworks).
 
           - Branch: \`${GITHUB_REF_NAME}\`
           - Commit: \`${GITHUB_SHA:0:7}\`
@@ -134,3 +134,4 @@ jobs:
           xcrun simctl launch --console "$UDID" com.zhting.tabletopbattlear -smoke-test -exit-after-smoke-test | tee "$OUT_LOG"
           grep -q "程序化资源自检通过" "$OUT_LOG"
           grep -q "OK holo gesture projection and cast self-check" "$OUT_LOG"
+          grep -q "OK mr bottle fireworks flame and burst self-check" "$OUT_LOG"

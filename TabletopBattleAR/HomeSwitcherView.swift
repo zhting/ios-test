@@ -8,6 +8,7 @@ enum AppSceneKind: String, Identifiable {
     case woman360
     case tryOn
     case holoCast
+    case fireworks
 
     var id: String { rawValue }
 }
@@ -19,6 +20,7 @@ struct HomeSwitcherView: View {
     let onPickWoman360: () -> Void
     let onPickTryOn: () -> Void
     let onPickHoloCast: () -> Void
+    let onPickFireworks: () -> Void
 
     var body: some View {
         ZStack {
@@ -82,6 +84,12 @@ struct HomeSwitcherView: View {
                         accent: Color(red: 0.54, green: 0.88, blue: 1.0),
                         action: onPickHoloCast
                     )
+                    sceneCard(
+                        title: "瓶焰烟花",
+                        subtitle: "瓶口插上冲天火箭，用打火机真火焰、手势或点按引燃升空绽放",
+                        accent: Color(red: 1.0, green: 0.56, blue: 0.24),
+                        action: onPickFireworks
+                    )
                 }
                 .padding(.horizontal, 22)
 
@@ -131,5 +139,5 @@ struct HomeSwitcherView: View {
 }
 
 #Preview {
-    HomeSwitcherView(onPickBattlefield: {}, onPickDancer: {}, onPickSlap: {}, onPickWoman360: {}, onPickTryOn: {}, onPickHoloCast: {})
+    HomeSwitcherView(onPickBattlefield: {}, onPickDancer: {}, onPickSlap: {}, onPickWoman360: {}, onPickTryOn: {}, onPickHoloCast: {}, onPickFireworks: {})
 }

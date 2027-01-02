@@ -192,6 +192,12 @@ enum ProceduralSmokeTest {
         if !holoCheck.passed {
             print(holoCheck.details.joined(separator: "\n"))
         }
+        let fireworkCheck = FireworkSelfCheck.run()
+        check("mr bottle fireworks flame and burst self-check", fireworkCheck.passed)
+        details.append(contentsOf: fireworkCheck.details)
+        if !fireworkCheck.passed {
+            print(fireworkCheck.details.joined(separator: "\n"))
+        }
 
         let passed = failures.isEmpty
         let summary = passed ? "程序化资源自检通过" : "程序化资源自检失败: \(failures.joined(separator: ", "))"
